@@ -36,6 +36,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .seg{display:inline-flex;background:var(--sf2);border:1px solid var(--ln);border-radius:9px;padding:2px;gap:2px}
 .seg button{border:0;background:0;padding:5px 10px;border-radius:7px;font:650 11px/1 var(--sans);color:var(--mut)}
 .seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#langSeg button{display:inline-flex;align-items:center;gap:5px;padding:5px 8px}#langSeg button:not(.on) .flg{opacity:.72}#langSeg button:hover .flg{opacity:1}.flg{width:16px;height:11px;border-radius:2px;box-shadow:0 0 0 .5px rgba(0,0,0,.18);flex:none;display:block}
 .card{background:var(--sf);border-radius:16px;padding:20px;box-shadow:0 8px 28px rgba(20,22,18,.04)}
 .hero{padding:24px 0 18px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;border-bottom:1px solid var(--ln);margin-bottom:20px}
 .h1{font:780 clamp(23px,3.1vw,37px)/1.06 var(--sans);letter-spacing:-.045em;margin:6px 0 0}
@@ -110,32 +111,36 @@ dialog::backdrop{background:rgba(15,17,14,.46);backdrop-filter:blur(3px)}
 <body>
 
 <header class="top"><div class="top-in">
-  <div class="brand"><div class="mark">469<i></i></div><div><div class="ey">Reconstrução Forense · Tibia 2001</div><b style="font-size:13.5px">Win98 Calc + Ctrl+C / Ctrl+V</b></div></div>
-  <nav class="nav" role="tablist"><button data-tab="orig" aria-selected="true">01 · A Origem</button><button data-tab="play">02 · Player 71/71</button><button data-tab="lore">03 · Ctrl+C / Ctrl+V</button><button data-tab="sci">04 · Prova &amp; Auditoria</button></nav>
-  <div class="row"><span id="statusPill" class="pill ok"><span class="dot"></span><span id="statusTxt">CALCULANDO...</span></span><button class="btn sm" id="audBtn">🔒 Auditar RAW</button></div>
+  <div class="brand"><div class="mark">469<i></i></div><div><div class="ey" data-t="hEy">Reconstrução Forense · Tibia 2001</div><b style="font-size:13.5px">Win98 Calc + Ctrl+C / Ctrl+V</b></div></div>
+  <nav class="nav" role="tablist"><button data-tab="orig" aria-selected="true" data-t="tOrig">01 · A Origem</button><button data-tab="play" data-t="tPlay">02 · Player 71/71</button><button data-tab="lore">03 · Ctrl+C / Ctrl+V</button><button data-tab="sci" data-t="tSci">04 · Prova &amp; Auditoria</button></nav>
+  <div class="row">
+    <div class="seg" id="langSeg" role="group" aria-label="Idioma / Language"><button data-l="pt" class="on" title="Português (BR)"><svg class="flg" viewBox="0 0 20 14" preserveAspectRatio="none" aria-hidden="true"><rect width="20" height="14" fill="#009b3a"/><path d="M10 1.7 18.3 7 10 12.3 1.7 7Z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.5" fill="#002776"/><path d="M6.68 5.9Q10.2 5.4 13.48 7.3L13.32 8.1Q10.1 6.2 6.52 6.7Z" fill="#fff"/></svg>PT-BR</button><button data-l="en" title="English"><svg class="flg" viewBox="0 0 19 13" preserveAspectRatio="none" aria-hidden="true"><rect width="19" height="13" fill="#b22234"/><path d="M0 1.5h19M0 3.5h19M0 5.5h19M0 7.5h19M0 9.5h19M0 11.5h19" stroke="#fff"/><rect width="8" height="7" fill="#3c3b6e"/><path d="M1 1.6h.6m1.2 0h.6m1.2 0h.6m1.2 0h.6M1.9 3.5h.6m1.2 0h.6m1.2 0h.6M1 5.4h.6m1.2 0h.6m1.2 0h.6m1.2 0h.6" stroke="#fff" stroke-width=".65"/></svg>EN-US</button></div>
+    <span id="statusPill" class="pill ok"><span class="dot"></span><span id="statusTxt">CALCULANDO...</span></span>
+    <button class="btn sm" id="audBtn" data-t="audBtn">🔒 Auditar RAW</button>
+  </div>
 </div></header>
 
 <div class="wrap">
   <section id="tab-orig">
     <div class="hero">
-      <div><div class="ey">Descoberta Combinada · u/001745506493 (Win98 Calc) + @lorezinho (Padrões TibiaBR)</div><h1 class="h1">4 cliques na calculadora.<br>71 livros por recorte e cola.</h1><p class="mut" style="max-width:740px;margin:8px 0 0">Não existe cifra, alfabeto nem mensagem oculta. Todos os <b>11.408 dígitos</b> da biblioteca de Hellgate nascem de <b>4 telas da Calculadora do Windows 98</b> (precisão de 33 dígitos) picotadas e replicadas com <b>Ctrl+C / Ctrl+V</b>. Aperte os 5 botões abaixo e veja ao vivo.</p></div>
+      <div><div class="ey" data-t="oEy">Descoberta Combinada · u/001745506493 (Win98 Calc) + @lorezinho (Padrões TibiaBR)</div><h1 class="h1" data-th="oH1">4 cliques na calculadora.<br>71 livros por recorte e cola.</h1><p class="mut" style="max-width:740px;margin:8px 0 0" data-th="oP">Não existe cifra, alfabeto nem mensagem oculta. Todos os <b>11.408 dígitos</b> da biblioteca de Hellgate nascem de <b>4 telas da Calculadora do Windows 98</b> (precisão de 33 dígitos) picotadas e replicadas com <b>Ctrl+C / Ctrl+V</b>. Aperte os 5 botões abaixo e veja ao vivo.</p></div>
       <div class="kpis" id="origKpis"></div>
     </div>
     <div class="orig-grid">
       <div class="calc">
         <div class="calc-top"><span class="calc-logo">Win98 Calc · BigInt 60→33d</span><span class="calc-deg">DEG · 33 SIG</span></div>
         <div class="lcd"><div class="lcd-op"><span id="lcdStep">PASSO 0 / 4 · PRONTO</span><span id="lcdLen">1 dígito</span></div><div class="lcd-val" id="lcdVal">1</div></div>
-        <div class="c-keys" id="calcKeys"><button class="ck numk" data-k="0">1<small>entrada</small></button><button class="ck" data-k="1">tan<small>tela T</small></button><button class="ck" data-k="2">sin<small>tela S</small></button><button class="ck" data-k="3">dms<small>tela D</small></button><button class="ck" data-k="4">ln<small>tela L</small></button></div>
-        <div class="bet" style="margin-top:14px"><button class="btn acc sm" id="calcAuto">▶ Executar 1→tan→sin→dms→ln</button><button class="btn sm" id="calcRst" style="background:#32342f;color:#e5e5df;border-color:#494c45">↺ Zerar</button></div>
+        <div class="c-keys" id="calcKeys"><button class="ck numk" data-k="0">1<small data-t="k0">entrada</small></button><button class="ck" data-k="1">tan<small data-t="k1">tela T</small></button><button class="ck" data-k="2">sin<small data-t="k2">tela S</small></button><button class="ck" data-k="3">dms<small data-t="k3">tela D</small></button><button class="ck" data-k="4">ln<small data-t="k4">tela L</small></button></div>
+        <div class="bet" style="margin-top:14px"><button class="btn acc sm" id="calcAuto" data-t="cAuto">▶ Executar 1→tan→sin→dms→ln</button><button class="btn sm" id="calcRst" style="background:#32342f;color:#e5e5df;border-color:#494c45" data-t="cRst">↺ Zerar</button></div>
         <div id="winDiff" style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#1a1b18;border:1px solid #353732;font-size:11.5px;color:#c9ccc2;line-height:1.5"></div>
       </div>
       <div class="col" style="gap:16px">
-        <div class="card"><div class="bet"><div><div class="ey">Prova 1 · As 4 telas geradas ao vivo (0 constantes embutidas)</div><b style="font-size:15px">139 dígitos originais — clique numa tela para inspecionar</b></div><span class="bdg ok" id="calcVer">BigInt EXATO</span></div><div class="scr-list" id="scrList"></div></div>
-        <div class="card"><div class="bet"><div><div class="ey">Prova 2 · A Arma Fumegante (Livro #6 · Estante 4 · 63 dígitos)</div><b style="font-size:15px">Todos os 34/34 dígitos de <span class="mono">tan(1°)</span> picotados em 6 pedaços — sem faltar 1 dígito</b></div><button class="btn pri sm" id="b6Anim">▶ Montar Livro #6</button></div>
-          <p class="mut sm" style="margin:6px 0 10px">Os 6 blocos amarelos abaixo formam uma <b>partição exata de 100% de tan(1°)</b> (<span class="mono">0174 | 550649 | 28217 | 58 | 576512889521972 | 78</span>), embaralhados no Bloco de Notas com 3 cortes de <span class="mono">sin</span> e 1 corte de <span class="mono">ln</span>.</p>
-          <div class="ey" style="margin-top:8px">tan(1°) original (34 dígitos — clique nos blocos para rastrear)</div><div class="b6-wrap" id="b6Tan"></div>
-          <div class="ey" style="margin-top:10px">Livro #6 em Hellgate (63 dígitos — 100% idêntico ao jogo)</div><div class="b6-wrap" id="b6Book"></div>
-          <div class="bet" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)"><span class="sm mut" id="b6Msg">Clique em qualquer bloco para ver de onde ele veio e onde caiu.</span><button class="btn sm" id="goPlayBtn">Abrir Player dos 71 Livros →</button></div>
+        <div class="card"><div class="bet"><div><div class="ey" data-t="p1Ey">Prova 1 · As 4 telas geradas ao vivo (0 constantes embutidas)</div><b style="font-size:15px" data-t="p1T">139 dígitos originais — clique numa tela para inspecionar</b></div><span class="bdg ok" id="calcVer" data-t="p1B">BigInt EXATO</span></div><div class="scr-list" id="scrList"></div></div>
+        <div class="card"><div class="bet"><div><div class="ey" data-t="p2Ey">Prova 2 · A Arma Fumegante (Livro #6 · Estante 4 · 63 dígitos)</div><b style="font-size:15px" data-th="p2T">Todos os 34/34 dígitos de <span class="mono">tan(1°)</span> picotados em 6 pedaços — sem faltar 1 dígito</b></div><button class="btn pri sm" id="b6Anim" data-t="b6Btn">▶ Montar Livro #6</button></div>
+          <p class="mut sm" style="margin:6px 0 10px" data-th="p2P">Os 6 blocos amarelos abaixo formam uma <b>partição exata de 100% de tan(1°)</b> (<span class="mono">0174 | 550649 | 28217 | 58 | 576512889521972 | 78</span>), embaralhados no Bloco de Notas com 3 cortes de <span class="mono">sin</span> e 1 corte de <span class="mono">ln</span>.</p>
+          <div class="ey" style="margin-top:8px" data-t="b6L1">tan(1°) original (34 dígitos — clique nos blocos para rastrear)</div><div class="b6-wrap" id="b6Tan"></div>
+          <div class="ey" style="margin-top:10px" data-t="b6L2">Livro #6 em Hellgate (63 dígitos — 100% idêntico ao jogo)</div><div class="b6-wrap" id="b6Book"></div>
+          <div class="bet" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)"><span class="sm mut" id="b6Msg">Clique em qualquer bloco para ver de onde ele veio e onde caiu.</span><button class="btn sm" id="goPlayBtn" data-t="goPl">Abrir Player dos 71 Livros →</button></div>
         </div>
       </div>
     </div>
@@ -143,70 +148,118 @@ dialog::backdrop{background:rgba(15,17,14,.46);backdrop-filter:blur(3px)}
 
   <section id="tab-play" hidden>
     <div class="hero" style="padding:20px 0 16px">
-      <div><div class="ey">Bancada de Montagem Causal (DAG)</div><h2 class="h1" style="font-size:clamp(22px,2.7vw,32px)">Veja os 71 livros nascerem, passo a passo.</h2><div class="row" style="margin-top:10px"><div class="seg" id="modeSeg"><button data-m="opt" id="optBtn" class="on">⚡ Ótima (0 literais)</button><button data-m="strict">🔬 Rigor Científico (≥4d / ≥6d)</button><button data-m="v3">📦 Clássica v3 (640 ops)</button></div><span class="xs mut" id="modeNote"></span></div></div>
-      <div class="kpis"><div class="kpi"><b id="mBk">01/71</b><span>Livro Atual</span></div><div class="kpi"><b id="mOp">—</b><span>Recortes</span></div><div class="kpi"><b id="mLit">—</b><span>Literais</span></div><div class="kpi"><b id="mCov">—</b><span>Cópia Pura</span></div></div>
+      <div><div class="ey" data-t="plEy">Bancada de Montagem Causal (DAG)</div><h2 class="h1" style="font-size:clamp(22px,2.7vw,32px)" data-t="plH1">Veja os 71 livros nascerem, passo a passo.</h2><div class="row" style="margin-top:10px"><div class="seg" id="modeSeg"><button data-m="opt" id="optBtn" class="on">⚡ Ótima (0 literais)</button><button data-m="strict" data-t="mStr">🔬 Rigor Científico (≥4d / ≥6d)</button><button data-m="v3" data-t="mV3">📦 Clássica v3 (640 ops)</button></div><span class="xs mut" id="modeNote"></span></div></div>
+      <div class="kpis"><div class="kpi"><b id="mBk">01/71</b><span data-t="kp1">Livro Atual</span></div><div class="kpi"><b id="mOp">—</b><span data-t="kp2">Recortes</span></div><div class="kpi"><b id="mLit">—</b><span data-t="kp3">Literais</span></div><div class="kpi"><b id="mCov">—</b><span data-t="kp4">Cópia Pura</span></div></div>
     </div>
     <div class="bar"><i id="gBar"></i></div><div class="bet xs mut" style="margin:6px 0 14px;font-weight:700"><span id="gLbl"></span><span id="gPct">0%</span></div>
     <div class="wk">
-      <aside class="card side"><div class="bet" style="margin-bottom:8px"><span class="ey">Ordem Causal (DAG)</span><button class="btn sm" id="oAll">Mapa 71 ↗</button></div><div class="blist col" id="bList"></div></aside>
+      <aside class="card side"><div class="bet" style="margin-bottom:8px"><span class="ey" data-t="dagEy">Ordem Causal (DAG)</span><button class="btn sm" id="oAll" data-t="oAll">Mapa 71 ↗</button></div><div class="blist col" id="bList"></div></aside>
       <section class="card st col">
         <div class="bet" style="align-items:start"><div><div class="ey" id="sTag"></div><div class="bt" id="bTit"></div><div class="xs mut" id="bInf" style="margin-top:3px"></div></div><span class="bdg am" id="bSts">EM CONSTRUÇÃO</span></div>
-        <div class="box"><div class="bet" style="margin-bottom:8px"><span class="ey">Destino · Bloco de Notas (Ctrl+V)</span><div class="row"><span class="xs mono mut" id="bCnt"></span><button class="btn sm" id="cpBk">📋 Copiar</button></div></div><div class="dig" id="bDig" aria-live="polite"></div><div class="bet xs mut" style="margin-top:8px"><span id="bSay"></span><span id="bPct" class="mono"></span></div><div class="bar" style="margin-top:6px"><i id="bBar"></i></div></div>
-        <div><div class="bet" style="margin-bottom:6px"><b class="sm">Sequência de operações deste livro</b><span class="xs mono mut" id="oCnt"></span></div><div class="strip" id="oStr"></div></div>
-        <div class="bet" style="gap:8px"><div class="row"><button class="btn" id="pBk">|‹ Livro</button><button class="btn" id="pSt">‹ Passo</button><button class="btn pri" id="playBtn"></button><button class="btn" id="nSt">Passo ›</button><button class="btn" id="nBk">Livro ›|</button></div><div class="row"><select id="spd" aria-label="Velocidade"><option value="1400">0,5×</option><option value="800" selected>1×</option><option value="400">2×</option><option value="180">4×</option><option value="80">8×</option><option value="35">16×</option></select><button class="btn" id="rst">↺ Reiniciar</button></div></div>
-        <div class="xs mut">Atalhos: <b>Espaço</b> play/pause · <b>←/→</b> passo · <b>Shift+←/→</b> livro · <b>Home</b> início · <b>End</b> concluir livro</div>
+        <div class="box"><div class="bet" style="margin-bottom:8px"><span class="ey" data-t="dstEy">Destino · Bloco de Notas (Ctrl+V)</span><div class="row"><span class="xs mono mut" id="bCnt"></span><button class="btn sm" id="cpBk" data-t="cpBk">📋 Copiar</button></div></div><div class="dig" id="bDig" aria-live="polite"></div><div class="bet xs mut" style="margin-top:8px"><span id="bSay"></span><span id="bPct" class="mono"></span></div><div class="bar" style="margin-top:6px"><i id="bBar"></i></div></div>
+        <div><div class="bet" style="margin-bottom:6px"><b class="sm" data-t="seqH">Sequência de operações deste livro</b><span class="xs mono mut" id="oCnt"></span></div><div class="strip" id="oStr"></div></div>
+        <div class="bet" style="gap:8px"><div class="row"><button class="btn" id="pBk" data-t="pBk">|‹ Livro</button><button class="btn" id="pSt" data-t="pSt">‹ Passo</button><button class="btn pri" id="playBtn"></button><button class="btn" id="nSt" data-t="nSt">Passo ›</button><button class="btn" id="nBk" data-t="nBk">Livro ›|</button></div><div class="row"><select id="spd" aria-label="Velocidade" data-ta="spdA"><option value="1400" data-t="spd05">0,5×</option><option value="800" selected>1×</option><option value="400">2×</option><option value="180">4×</option><option value="80">8×</option><option value="35">16×</option></select><button class="btn" id="rst" data-t="rst">↺ Reiniciar</button></div></div>
+        <div class="xs mut" data-th="shrt">Atalhos: <b>Espaço</b> play/pause · <b>←/→</b> passo · <b>Shift+←/→</b> livro · <b>Home</b> início · <b>End</b> concluir livro</div>
       </section>
       <aside class="card rt col">
-        <div class="bet"><span class="ey">Raio-X do Ctrl+C</span><span class="xs mono mut" id="oNum"></span></div>
+        <div class="bet"><span class="ey" data-t="rxEy">Raio-X do Ctrl+C</span><span class="xs mono mut" id="oNum"></span></div>
         <div><b id="aTit" style="font-size:13.5px"></b><div class="xs mut" id="sSub" style="margin-top:2px"></div><div class="srcbox" style="margin-top:8px"><div id="sDig"></div><div class="xs mut" id="sRng" style="margin-top:6px"></div></div></div>
-        <div><div class="ey" style="margin-bottom:6px">Verificação de Encaixe</div><div class="prf" id="prfBox"><strong>✓ <span id="pTit"></span></strong><p id="pTxt"></p></div></div>
-        <div class="fcts"><div class="fct"><b id="fLen"></b><span>Tamanho</span></div><div class="fct"><b id="fDst"></b><span>Destino</span></div><div class="fct"><b id="fSrc"></b><span>Origem</span></div><div class="fct"><b id="fTyp"></b><span>Tipo</span></div></div>
-        <div class="leg col xs mut" style="gap:5px;padding-top:6px;border-top:1px solid var(--ln)"><div class="ey">Legenda</div><div class="row"><span class="bdg am">Ativo</span> Recorte em execução</div><div class="row"><span class="bdg ok">Colado</span> Blocos já aplicados</div><div class="row"><span class="bdg er">Residual</span> Fora do limiar (Rigor / v3)</div></div>
+        <div><div class="ey" style="margin-bottom:6px" data-t="vfEy">Verificação de Encaixe</div><div class="prf" id="prfBox"><strong>✓ <span id="pTit"></span></strong><p id="pTxt"></p></div></div>
+        <div class="fcts"><div class="fct"><b id="fLen"></b><span data-t="fc1">Tamanho</span></div><div class="fct"><b id="fDst"></b><span data-t="fc2">Destino</span></div><div class="fct"><b id="fSrc"></b><span data-t="fc3">Origem</span></div><div class="fct"><b id="fTyp"></b><span data-t="fc4">Tipo</span></div></div>
+        <div class="leg col xs mut" style="gap:5px;padding-top:6px;border-top:1px solid var(--ln)"><div class="ey" data-t="legEy">Legenda</div><div class="row"><span class="bdg am" data-t="lg1a">Ativo</span> <span data-t="lg1b">Recorte em execução</span></div><div class="row"><span class="bdg ok" data-t="lg2a">Colado</span> <span data-t="lg2b">Blocos já aplicados</span></div><div class="row"><span class="bdg er" data-t="lg3a">Residual</span> <span data-t="lg3b">Fora do limiar (Rigor / v3)</span></div></div>
       </aside>
     </div>
   </section>
 
   <section id="tab-lore" hidden>
     <div class="hero" style="padding:20px 0 16px">
-      <div><div class="ey">Crédito Histórico · Padrões "@lorezinho" (TibiaBR) × Motor Estrutural zz6</div><h2 class="h1" style="font-size:clamp(22px,2.7vw,32px)">A assinatura macroscópica do Ctrl+C / Ctrl+V.</h2><p class="mut" style="max-width:760px;margin:6px 0 0">Antes mesmo da calculadora ser descoberta, os padrões mapeados por <b>@lorezinho</b> já mostravam que os livros eram <b>clonados, fatiados, trocados de ordem ("sanduíches") e colados uns dentro dos outros</b> no Bloco de Notas. Nenhuma língua ou cifra gera anagramas exatos de 272 dígitos em 3 blocos inteiros. Clique em qualquer bloco colorido para sincronizar A × B.</p></div>
+      <div><div class="ey" data-t="lrEy">Crédito Histórico · Padrões "@lorezinho" (TibiaBR) × Motor Estrutural zz6</div><h2 class="h1" style="font-size:clamp(22px,2.7vw,32px)" data-t="lrH1">A assinatura macroscópica do Ctrl+C / Ctrl+V.</h2><p class="mut" style="max-width:760px;margin:6px 0 0" data-th="lrP">Antes mesmo da calculadora ser descoberta, os padrões mapeados por <b>@lorezinho</b> já mostravam que os livros eram <b>clonados, fatiados, trocados de ordem ("sanduíches") e colados uns dentro dos outros</b> no Bloco de Notas. Nenhuma língua ou cifra gera anagramas exatos de 272 dígitos em 3 blocos inteiros. Clique em qualquer bloco colorido para sincronizar A × B.</p></div>
       <div class="kpis" id="loreKpis"></div>
     </div>
-    <div class="bet" style="margin-bottom:14px"><div class="row" id="zTabs"></div><div class="row"><input class="inp" id="zQ" placeholder="Filtrar #livro, est. ou dígitos..." style="width:210px"><button class="btn sm" id="zCmpBtn">🔬 Comparador Livre A×B</button></div></div>
+    <div class="bet" style="margin-bottom:14px"><div class="row" id="zTabs"></div><div class="row"><input class="inp" id="zQ" placeholder="Filtrar #livro, est. ou dígitos..." data-tp="zQ" style="width:210px"><button class="btn sm" id="zCmpBtn" data-t="zCmp">🔬 Comparador Livre A×B</button></div></div>
     <div id="zCmpBox" class="card" style="margin-bottom:14px" hidden></div>
     <div id="zView"></div>
   </section>
 
   <section id="tab-sci" hidden>
     <div class="hero" style="padding:20px 0 16px">
-      <div><div class="ey">Refutação Estatística &amp; Criptográfica · Real vs Controle Embaralhado</div><h2 class="h1" style="font-size:clamp(22px,2.7vw,32px)">Prova irrefutável contra o acaso.</h2><p class="mut" style="max-width:760px;margin:6px 0 0">Se alguém disser <i>"com pares de 2 dígitos você monta qualquer coisa"</i>, mostre esta tela. Rodamos o <b>exato mesmo algoritmo</b> nos 71 livros reais de Hellgate e num <b>controle embaralhado</b> (mesmos tamanhos, mesmas frequências de dígitos), além do auditor ao vivo p/ textos pós-2001.</p></div>
-      <div class="row"><button class="btn" id="cpMd">📋 Copiar Relatório .md</button><button class="btn pri" id="dlMd">⬇ Baixar .md</button></div>
+      <div><div class="ey" data-t="scEy">Refutação Estatística &amp; Criptográfica · Real vs Controle Embaralhado</div><h2 class="h1" style="font-size:clamp(22px,2.7vw,32px)" data-t="scH1">Prova irrefutável contra o acaso.</h2><p class="mut" style="max-width:760px;margin:6px 0 0" data-th="scP">Se alguém disser <i>"com pares de 2 dígitos você monta qualquer coisa"</i>, mostre esta tela. Rodamos o <b>exato mesmo algoritmo</b> nos 71 livros reais de Hellgate e num <b>controle embaralhado</b> (mesmos tamanhos, mesmas frequências de dígitos), além do auditor ao vivo p/ textos pós-2001.</p></div>
+      <div class="row"><button class="btn" id="cpMd" data-t="cpMd">📋 Copiar Relatório .md</button><button class="btn pri" id="dlMd" data-t="dlMd">⬇ Baixar .md</button></div>
     </div>
     <div class="grid2">
-      <div class="card"><div class="ey">Experimento 1 · Mesmo Motor: 71 Reais vs 71 Embaralhados</div><b style="font-size:15px;display:block;margin:4px 0 12px">Comparação direta (com 2d e rigor ≥4d/≥6d)</b><div id="sciCompTbl"></div></div>
-      <div class="card"><div class="ey">Experimento 2 · Cobertura Direta da Calculadora (0 cópias entre livros)</div><b style="font-size:15px;display:block;margin:4px 0 12px">Trechos longos diretos de T, S, D, L — Real vs Acaso</b><div id="sciDirectTbl"></div><div class="prf" style="margin-top:12px"><strong>Recorde contínuo: <span id="maxRunTxt"></span></strong><p id="maxRunSub"></p></div></div>
-      <div class="card"><div class="ey">Experimento 3 · Os 20 Bigramas Proibidos (A "Impressão Digital da Tesoura")</div><b style="font-size:15px;display:block;margin:4px 0 6px">20 pares nunca existem em T, S, D, L — no texto real, só surgem nas costuras</b><p class="xs mut" style="margin:0">Ao acaso (ou digitado à mão, como Avar Tar / Evil Eye / enquete 2020), esses 20 pares aparecem em <b>~20%</b> das transições. Nos 71 livros de Hellgate, despencam — provando que até os trechos picotados vieram da calculadora.</p><div class="meter" id="forbMeter"></div><div class="mat10" id="forbMat"></div><div class="xs mut" style="margin-top:8px">Em <b style="color:var(--er)">terracota</b>: os 20 bigramas ausentes de <span class="mono">T, S, D, L</span> (<span class="mono" id="forbList"></span>).</div></div>
+      <div class="card"><div class="ey" data-t="e1Ey">Experimento 1 · Mesmo Motor: 71 Reais vs 71 Embaralhados</div><b style="font-size:15px;display:block;margin:4px 0 12px" data-t="e1T">Comparação direta (com 2d e rigor ≥4d/≥6d)</b><div id="sciCompTbl"></div></div>
+      <div class="card"><div class="ey" data-t="e2Ey">Experimento 2 · Cobertura Direta da Calculadora (0 cópias entre livros)</div><b style="font-size:15px;display:block;margin:4px 0 12px" data-t="e2T">Trechos longos diretos de T, S, D, L — Real vs Acaso</b><div id="sciDirectTbl"></div><div class="prf" style="margin-top:12px"><strong><span data-t="recL">Recorde contínuo:</span> <span id="maxRunTxt"></span></strong><p id="maxRunSub"></p></div></div>
+      <div class="card"><div class="ey" data-t="e3Ey">Experimento 3 · Os 20 Bigramas Proibidos (A "Impressão Digital da Tesoura")</div><b style="font-size:15px;display:block;margin:4px 0 6px" data-t="e3T">20 pares nunca existem em T, S, D, L — no texto real, só surgem nas costuras</b><p class="xs mut" style="margin:0" data-th="e3P">Ao acaso (ou digitado à mão, como Avar Tar / Evil Eye / enquete 2020), esses 20 pares aparecem em <b>~20%</b> das transições. Nos 71 livros de Hellgate, despencam — provando que até os trechos picotados vieram da calculadora.</p><div class="meter" id="forbMeter"></div><div class="mat10" id="forbMat"></div><div class="xs mut" style="margin-top:8px"><span data-th="e3C">Em <b style="color:var(--er)">terracota</b>: os 20 bigramas ausentes de <span class="mono">T, S, D, L</span></span> (<span class="mono" id="forbList"></span>).</div></div>
       <div class="col" style="gap:16px">
-        <div class="card"><div class="ey">Experimento 4 · Detector de Texto 469 Externo (Pós-2001 / Avar Tar / Enquete)</div><b style="font-size:15px;display:block;margin:4px 0 8px">Detecta na hora: sessão Win98 (2001) vs digitado à mão (~20% proibidos)</b><textarea class="inp mono" id="extIn" rows="3" style="width:100%" placeholder="Cole qualquer texto 469 aqui (Evil Eye, Avar Tar, enquete 2020...)"></textarea><div class="bet" style="margin-top:8px"><div class="row"><button class="btn sm" id="exB6">Testar Livro #6</button><button class="btn sm" id="exRnd">Testar Aleatório</button></div><button class="btn pri sm" id="exGo">Analisar</button></div><div id="extOut" class="xs mut" style="margin-top:8px"></div></div>
-        <div class="card"><div class="ey">Experimento 5 · Prova Criptográfica Não-Circular (FIPS 180-4)</div><b style="font-size:15px;display:block;margin:4px 0 8px">Zero bytes do corpus RAW armazenados neste HTML</b><p class="xs mut" style="margin:0 0 10px">Este arquivo computa <span class="mono">1→tan→sin→dms→ln</span> em <span class="mono">BigInt</span>, aplica os recortes/colagens e reconstrói os 71 livros do zero. Confira contra a TibiaWiki ou SHA-256:</p><div class="srcbox"><div class="bet"><span class="ey">SHA-256 Canônico (71 linhas estante:dígitos)</span><button class="btn sm" id="cpSha2">Copiar SHA</button></div><div id="sciSha" style="margin-top:6px;color:var(--ink);font-weight:700"></div></div><div class="bet" style="margin-top:12px"><span class="xs mut" id="sciBoot"></span><button class="btn pri sm" id="audBtn2">🔒 Abrir Auditor RAW/SHA</button></div></div>
+        <div class="card"><div class="ey" data-t="e4Ey">Experimento 4 · Detector de Texto 469 Externo (Pós-2001 / Avar Tar / Enquete)</div><b style="font-size:15px;display:block;margin:4px 0 8px" data-t="e4T">Detecta na hora: sessão Win98 (2001) vs digitado à mão (~20% proibidos)</b><textarea class="inp mono" id="extIn" rows="3" style="width:100%" placeholder="Cole qualquer texto 469 aqui (Evil Eye, Avar Tar, enquete 2020...)" data-tp="extP"></textarea><div class="bet" style="margin-top:8px"><div class="row"><button class="btn sm" id="exB6" data-t="exB6">Testar Livro #6</button><button class="btn sm" id="exRnd" data-t="exRnd">Testar Aleatório</button></div><button class="btn pri sm" id="exGo" data-t="exGo">Analisar</button></div><div id="extOut" class="xs mut" style="margin-top:8px"></div></div>
+        <div class="card"><div class="ey" data-t="e5Ey">Experimento 5 · Prova Criptográfica Não-Circular (FIPS 180-4)</div><b style="font-size:15px;display:block;margin:4px 0 8px" data-t="e5T">Zero bytes do corpus RAW armazenados neste HTML</b><p class="xs mut" style="margin:0 0 10px" data-th="e5P">Este arquivo computa <span class="mono">1→tan→sin→dms→ln</span> em <span class="mono">BigInt</span>, aplica os recortes/colagens e reconstrói os 71 livros do zero. Confira contra a TibiaWiki ou SHA-256:</p><div class="srcbox"><div class="bet"><span class="ey" data-t="sha1">SHA-256 Canônico (71 linhas estante:dígitos)</span><button class="btn sm" id="cpSha2" data-t="cpSha2">Copiar SHA</button></div><div id="sciSha" style="margin-top:6px;color:var(--ink);font-weight:700"></div></div><div class="bet" style="margin-top:12px"><span class="xs mut" id="sciBoot"></span><button class="btn pri sm" id="audBtn2" data-t="audBtn2">🔒 Abrir Auditor RAW/SHA</button></div></div>
       </div>
     </div>
   </section>
 
   <footer class="bet xs mut" style="margin-top:34px;padding-top:14px;border-top:1px solid var(--ln)">
     <div class="row"><span class="dot" style="color:var(--ok)"></span><span id="footInfo"></span><button class="lnk" id="footSha"></button></div>
-    <span>Offline · 0 dependências · Créditos: @lorezinho (TibiaBR) + u/001745506493 (r/TibiaMMO)</span>
+    <span data-t="ftR">Offline · 0 dependências · Créditos: @lorezinho (TibiaBR) + u/001745506493 (r/TibiaMMO)</span>
   </footer>
 </div>
 
-<dialog id="ov"><div class="ovc col"><div class="bet"><div><div class="ey">Mapa Causal Completo</div><b style="font-size:20px">Todos os 71 livros (<span id="ovMode"></span>)</b></div><div class="row"><input class="inp" id="ovQ" placeholder="Filtrar reg, estante ou lit..." style="width:205px"><button class="btn sm x">✕</button></div></div><div class="ovg" id="ovG"></div></div></dialog>
-<dialog id="audOv" class="sm"><div class="ovc col"><div class="bet"><div><div class="ey">Prova Não-Circular (FIPS 180-4)</div><b style="font-size:19px">Auditar contra RAW da TibiaWiki ou SHA-256</b></div><button class="btn sm x">✕</button></div><div class="srcbox"><div class="bet"><span class="ey">SHA-256 gerado ao vivo (71 linhas est:dígitos)</span><button class="btn sm" id="cpSha">Copiar</button></div><div id="audSha" style="margin-top:5px;color:var(--ink);font-weight:700"></div></div><textarea class="inp mono" id="audIn" rows="5" placeholder="Cole o SHA-256 (64 hex) OU as 71 linhas RAW (estante:dígitos) para validar 71/71 sem circularidade..."></textarea><div class="bet"><div class="xs mut" id="audOut">Pronto para auditar.</div><button class="btn pri" id="audGo">Validar 71/71 agora</button></div></div></dialog>
+<dialog id="ov"><div class="ovc col"><div class="bet"><div><div class="ey" data-t="ovEy">Mapa Causal Completo</div><b style="font-size:20px"><span data-t="ovH">Todos os 71 livros</span> (<span id="ovMode"></span>)</b></div><div class="row"><input class="inp" id="ovQ" placeholder="Filtrar reg, estante ou lit..." data-tp="ovQ" style="width:205px"><button class="btn sm x">✕</button></div></div><div class="ovg" id="ovG"></div></div></dialog>
+<dialog id="audOv" class="sm"><div class="ovc col"><div class="bet"><div><div class="ey" data-t="auEy">Prova Não-Circular (FIPS 180-4)</div><b style="font-size:19px" data-t="auH">Auditar contra RAW da TibiaWiki ou SHA-256</b></div><button class="btn sm x">✕</button></div><div class="srcbox"><div class="bet"><span class="ey" data-t="sha2">SHA-256 gerado ao vivo (71 linhas est:dígitos)</span><button class="btn sm" id="cpSha" data-t="cpSha">Copiar</button></div><div id="audSha" style="margin-top:5px;color:var(--ink);font-weight:700"></div></div><textarea class="inp mono" id="audIn" rows="5" placeholder="Cole o SHA-256 (64 hex) OU as 71 linhas RAW (estante:dígitos) para validar 71/71 sem circularidade..." data-tp="auP"></textarea><div class="bet"><div class="xs mut" id="audOut">Pronto para auditar.</div><button class="btn pri" id="audGo" data-t="auGo">Validar 71/71 agora</button></div></div></dialog>
 <div class="toast" id="toast"></div>
 
 <script>
 (()=>{
 'use strict';
-const T0=performance.now(), E={}, nf=new Intl.NumberFormat('pt-BR').format, p2=n=>(n<10?'0':'')+n, pc=x=>x.toFixed(1).replace('.',',')+'%';
+const T0=performance.now(), E={}, p2=n=>(n<10?'0':'')+n;
 for(const e of document.querySelectorAll('[id]'))E[e.id]=e;
+
+/* 0. Motor i18n Zero-Duplicação (PT-BR snapshot do DOM <-> EN) */
+let LANG='pt';
+const _nf={pt:new Intl.NumberFormat('pt-BR'),en:new Intl.NumberFormat('en-US')};
+const nf=n=>_nf[LANG].format(n), fx=(x,d=1)=>LANG==='en'?x.toFixed(d):x.toFixed(d).replace('.',','), pc=x=>fx(x,1)+'%', T=(p,e)=>LANG==='en'?e:p;
+const EN_DOM={
+  hEy:'Forensic Reconstruction · Tibia 2001',tOrig:'01 · The Origin',tPlay:'02 · 71/71 Player',tSci:'04 · Proof & Audit',audBtn:'🔒 Audit RAW',
+  oEy:'Combined Discovery · u/001745506493 (Win98 Calc) + @lorezinho (TibiaBR Patterns)',
+  oH1:'4 clicks on a calculator.<br>71 books by copy and paste.',
+  oP:'There is no cipher, alphabet, or hidden message. All <b>11,408 digits</b> of the Hellgate library come from <b>4 Windows 98 Calculator screens</b> (33-digit precision) chopped and replicated with <b>Ctrl+C / Ctrl+V</b>. Press the 5 keys below and watch live.',
+  k0:'input',k1:'screen T',k2:'screen S',k3:'screen D',k4:'screen L',cAuto:'▶ Run 1→tan→sin→dms→ln',cRst:'↺ Reset',
+  p1Ey:'Proof 1 · All 4 screens computed live (0 hardcoded constants)',p1T:'139 source digits — click any screen to inspect',p1B:'EXACT BigInt',
+  p2Ey:'Proof 2 · The Smoking Gun (Book #6 · Shelf 4 · 63 digits)',
+  p2T:'All 34/34 digits of <span class="mono">tan(1°)</span> chopped into 6 pieces — not 1 digit missing',b6Btn:'▶ Assemble Book #6',
+  p2P:'The 6 amber blocks below form an <b>exact 100% partition of tan(1°)</b> (<span class="mono">0174 | 550649 | 28217 | 58 | 576512889521972 | 78</span>), shuffled in Notepad with 3 slices of <span class="mono">sin</span> and 1 slice of <span class="mono">ln</span>.',
+  b6L1:'Original tan(1°) (34 digits — click blocks to trace)',b6L2:'Book #6 in Hellgate (63 digits — 100% identical to the game)',goPl:'Open 71-Book Player →',
+  plEy:'Causal Assembly Workbench (DAG)',plH1:'Watch all 71 books come to life, step by step.',mStr:'🔬 Scientific Strict (≥4d / ≥6d)',mV3:'📦 Classic v3 (640 ops)',
+  kp1:'Current Book',kp2:'Slices',kp3:'Literals',kp4:'Pure Copy',dagEy:'Causal Order (DAG)',oAll:'Map 71 ↗',dstEy:'Target · Notepad (Ctrl+V)',cpBk:'📋 Copy',
+  seqH:'Operation sequence for this book',pBk:'|‹ Book',pSt:'‹ Step',nSt:'Step ›',nBk:'Book ›|',spdA:'Speed',spd05:'0.5×',rst:'↺ Restart',
+  shrt:'Shortcuts: <b>Space</b> play/pause · <b>←/→</b> step · <b>Shift+←/→</b> book · <b>Home</b> start · <b>End</b> finish book',
+  rxEy:'Ctrl+C X-Ray',vfEy:'Fit Verification',fc1:'Length',fc2:'Target',fc3:'Source',fc4:'Type',
+  legEy:'Legend',lg1a:'Active',lg1b:'Current slice',lg2a:'Pasted',lg2b:'Applied blocks',lg3a:'Residual',lg3b:'Below threshold (Strict / v3)',
+  lrEy:'Historical Credit · "@lorezinho" Patterns (TibiaBR) × zz6 Structural Engine',lrH1:'The macroscopic signature of Ctrl+C / Ctrl+V.',
+  lrP:'Even before the calculator was discovered, patterns mapped by <b>@lorezinho</b> already showed that books were <b>cloned, sliced, reordered ("sandwiches"), and pasted inside each other</b> in Notepad. No language or cipher produces exact 272-digit anagrams in 3 intact blocks. Click any colored block to sync A × B.',
+  zQ:'Filter #book, shelf or digits...',zCmp:'🔬 Free Comparator A×B',
+  scEy:'Statistical & Cryptographic Refutation · Real vs Shuffled Control',scH1:'Irrefutable proof against chance.',
+  scP:'If anyone claims <i>"with 2-digit pairs you can build anything"</i>, show them this screen. We run the <b>exact same algorithm</b> on the 71 real Hellgate books and a <b>shuffled control</b> (same lengths, same digit frequencies), plus a live detector for post-2001 texts.',
+  cpMd:'📋 Copy .md Report',dlMd:'⬇ Download .md',
+  e1Ey:'Experiment 1 · Same Engine: 71 Real vs 71 Shuffled',e1T:'Direct comparison (with 2d and strict ≥4d/≥6d)',
+  e2Ey:'Experiment 2 · Direct Calculator Coverage (0 cross-book copies)',e2T:'Long direct runs from T, S, D, L — Real vs Random',recL:'Continuous record:',
+  e3Ey:'Experiment 3 · The 20 Forbidden Bigrams (The "Scissors Fingerprint")',e3T:'20 pairs never occur in T, S, D, L — in real books, they only appear at seams',
+  e3P:'By chance (or typed by hand, like Avar Tar / Evil Eye / 2020 poll), these 20 pairs appear in <b>~20%</b> of transitions. In the 71 Hellgate books, they plummet — proving even tiny chopped slices came from the calculator.',
+  e3C:'In <b style="color:var(--er)">terracotta</b>: the 20 bigrams absent from <span class="mono">T, S, D, L</span>',
+  e4Ey:'Experiment 4 · External 469 Text Detector (Post-2001 / Avar Tar / Poll)',e4T:'Instant detection: Win98 session (2001) vs hand-typed (~20% forbidden)',
+  extP:'Paste any 469 text here (Evil Eye, Avar Tar, 2020 poll...)',exB6:'Test Book #6',exRnd:'Test Random',exGo:'Analyze',
+  e5Ey:'Experiment 5 · Non-Circular Cryptographic Proof (FIPS 180-4)',e5T:'Zero bytes of RAW corpus stored in this HTML',
+  e5P:'This file computes <span class="mono">1→tan→sin→dms→ln</span> in <span class="mono">BigInt</span>, applies the copy/paste ops, and rebuilds all 71 books from scratch. Verify against TibiaWiki or SHA-256:',
+  sha1:'Canonical SHA-256 (71 lines shelf:digits)',cpSha2:'Copy SHA',audBtn2:'🔒 Open RAW/SHA Auditor',
+  ftR:'Offline · 0 dependencies · Credits: @lorezinho (TibiaBR) + u/001745506493 (r/TibiaMMO)',
+  ovEy:'Complete Causal Map',ovH:'All 71 books',ovQ:'Filter rec, shelf or lit...',
+  auEy:'Non-Circular Proof (FIPS 180-4)',auH:'Audit against TibiaWiki RAW or SHA-256',sha2:'Live-generated SHA-256 (71 lines shelf:digits)',cpSha:'Copy',
+  auP:'Paste the SHA-256 (64 hex) OR the 71 RAW lines (shelf:digits) to validate 71/71 non-circularly...',auGo:'Validate 71/71 now'
+};
+const DOM_N=[...document.querySelectorAll('[data-t],[data-th],[data-tp],[data-ta]')].map(el=>{
+  const a=el.hasAttribute('data-t')?'t':el.hasAttribute('data-th')?'th':el.hasAttribute('data-tp')?'tp':'ta', k=el.getAttribute('data-'+a);
+  return{el,a,k,pt:a==='t'?el.textContent:a==='th'?el.innerHTML:a==='tp'?el.placeholder:el.getAttribute('aria-label')};
+});
+const applyDOM=()=>{const en=LANG==='en';for(const n of DOM_N){const v=en?EN_DOM[n.k]:n.pt;if(n.a==='t')n.el.textContent=v;else if(n.a==='th')n.el.innerHTML=v;else if(n.a==='tp')n.el.placeholder=v;else n.el.setAttribute('aria-label',v)}};
 
 /* 1. Win98 Calc pura em BigInt (60d -> 33d / 32d) */
 const W98=(()=>{
@@ -219,7 +272,7 @@ const W98=(()=>{
   return{T:f(t,33,0),S:f(s,33,0),D:f(d,33,0),L:f(l,33,1),T32:f(t,32,0),S32:f(s,32,0),D32:f(d,32,0),L32:f(l,32,1)};
 })();
 const C={T:W98.T.n,S:W98.S.n,D:W98.D.n,L:W98.L.n}, CK=['T','S','D','L'], CL={T:'tan(1°)',S:'sin(tan)',D:'dms(sin)',L:'ln(dms)'};
-const TP={calc:['Copiar da calculadora · ','Calculadora'],book:['Copiar de outro livro','Outro livro'],self:['Repetir trecho já montado','Autocópia'],lit:['Literal / residual','Residual']};
+const tp=k=>({calc:[T('Copiar da calculadora · ','Copy from calculator · '),T('Calculadora','Calculator')],book:[T('Copiar de outro livro','Copy from another book'),T('Outro livro','Other book')],self:[T('Repetir trecho já montado','Repeat already built slice'),T('Autocópia','Self-copy')],lit:[T('Literal / residual','Literal / residual'),T('Residual','Residual')]})[k];
 const SH=[2,2,2,3,3,4,4,6,6,6,8,11,11,13,13,13,16,16,26,29,29,29,30,30,33,33,33,36,36,37,37,41,42,42,45,47,48,52,52,54,55,56,58,60,60,61,62,63,63,63,64,65,65,66,66,67,68,70,70,70,70,71,71,72,73,74,74,74,75,76,76];
 const R_V3=`9|T27.7 S11.3 S27.2 T28.2 L1.3 T20.2 L0.4 T0.2 T24.2 D30.2 T26.6
 13|T17.4 9.0.29 T26.7 T23.2 S11.3 S8.2 S14.5 T21.2 S12.3 T16.2
@@ -532,72 +585,87 @@ function getZ(){
   R.clnI.sort((x,y)=>y.covM-x.covM); [R.ecos,R.mosaics].forEach(a=>a.sort((x,y)=>y.cov-x.cov));
   return _Z=R;
 }
+const trTag=t=>LANG==='pt'?t:({'Clone 100%':'100% Clone','Boneca Russa':'Russian Doll','Boneca (Pai)':'Doll (Parent)','Boneca Enxerto':'Insert Doll','Clone Parcial':'Partial Clone','Sanduíche Puro':'Pure Sandwich','Sanduíche Picot.':'Split Sandwich','Boneca Sanduíche':'Sandwich Doll','Eco N×':'N× Echo'}[t]||t.replace('Mosaico','Mosaic'));
 
 /* 5. UI Global & Navegação */
 const say=m=>{E.toast.textContent=m;E.toast.classList.add('show');clearTimeout(say._);say._=setTimeout(()=>E.toast.classList.remove('show'),1700)};
 const cp=(t,m)=>{const fb=()=>{const a=Object.assign(document.createElement('textarea'),{value:t});document.body.append(a);a.select();document.execCommand('copy');a.remove();say(m)};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>say(m),fb):fb()};
 const hi=(s,a,b)=>s.slice(0,a)+'<span class="hi">'+s.slice(a,b)+'</span>'+s.slice(b);
 
-let curTab='orig', lDone=0, sDone=0;
+let curTab='orig', lDone=0, sDone=0, audState=0, audRan=0, extRan=0;
 const goTab=t=>{curTab=t;stopP();['orig','play','lore','sci'].forEach(k=>E['tab-'+k].hidden=k!==t);document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='lore'&&!lDone){drawLore();lDone=1}if(t==='sci'&&!sDone){drawSci();sDone=1}};
 document.querySelector('.nav').onclick=e=>{if(e.target.dataset.tab)goTab(e.target.dataset.tab)};
 
 /* 6. Tab 1 — Calc Win98 + Livro #6 */
-const CSTEPS=[
-  {lb:'PASSO 0 / 4 · PRONTO',d:'1',w:'1',tl:'',k:null,nt:'Modo Científico em Graus (DEG). Digite apenas o número 1.'},
-  {lb:'PASSO 1 / 4 · tan(1°)',d:W98.T.d,w:W98.T32.d,tl:'7278',k:'T',nt:`Win98 (33d) termina em <b>…7278</b> (${CANON.filter(t=>t.includes('7278')).length}/71 livros). Win10/11 arredonda p/ <b>…728</b>.`},
-  {lb:'PASSO 2 / 4 · sin(tan)',d:W98.S.d,w:W98.S32.d,tl:'61145',k:'S',nt:`Win98 (33d) termina em <b>…61145</b> (abre o Livro #1; ${CANON.filter(t=>t.includes('61145')).length}/71 livros). Win10/11 dá <b>…6115</b>.`},
-  {lb:'PASSO 3 / 4 · dms(sin)',d:W98.D.d,w:W98.D32.d,tl:'2012',k:'D',nt:`Win98 (33d) termina em <b>…2012</b> (${CANON.filter(t=>t.includes('2012')).length}/71 livros). Win10/11 corta em <b>…201</b>.`},
-  {lb:'PASSO 4 / 4 · ln(dms)',d:W98.L.d,w:W98.L32.d,tl:'47709',k:'L',nt:`Win98 (33d) termina em <b>…47709</b> (${CANON.filter(t=>t.includes('47709')).length}/71 livros). Win10/11 arredonda p/ <b>…4771</b>.`}
+const CCNT=['7278','61145','2012','47709'].map(tl=>CANON.filter(t=>t.includes(tl)).length);
+const getCSteps=()=>[
+  {lb:T('PASSO 0 / 4 · PRONTO','STEP 0 / 4 · READY'),d:'1',w:'1',tl:'',k:null,nt:T('Modo Científico em Graus (DEG). Digite apenas o número 1.','Scientific Mode in Degrees (DEG). Type just the number 1.')},
+  {lb:T('PASSO 1 / 4 · tan(1°)','STEP 1 / 4 · tan(1°)'),d:W98.T.d,w:W98.T32.d,tl:'7278',k:'T',nt:T(`Win98 (33d) termina em <b>…7278</b> (${CCNT[0]}/71 livros). Win10/11 arredonda p/ <b>…728</b>.`,`Win98 (33d) ends in <b>…7278</b> (${CCNT[0]}/71 books). Win10/11 rounds to <b>…728</b>.`)},
+  {lb:T('PASSO 2 / 4 · sin(tan)','STEP 2 / 4 · sin(tan)'),d:W98.S.d,w:W98.S32.d,tl:'61145',k:'S',nt:T(`Win98 (33d) termina em <b>…61145</b> (abre o Livro #1; ${CCNT[1]}/71 livros). Win10/11 dá <b>…6115</b>.`,`Win98 (33d) ends in <b>…61145</b> (opens Book #1; ${CCNT[1]}/71 books). Win10/11 gives <b>…6115</b>.`)},
+  {lb:T('PASSO 3 / 4 · dms(sin)','STEP 3 / 4 · dms(sin)'),d:W98.D.d,w:W98.D32.d,tl:'2012',k:'D',nt:T(`Win98 (33d) termina em <b>…2012</b> (${CCNT[2]}/71 livros). Win10/11 corta em <b>…201</b>.`,`Win98 (33d) ends in <b>…2012</b> (${CCNT[2]}/71 books). Win10/11 cuts off at <b>…201</b>.`)},
+  {lb:T('PASSO 4 / 4 · ln(dms)','STEP 4 / 4 · ln(dms)'),d:W98.L.d,w:W98.L32.d,tl:'47709',k:'L',nt:T(`Win98 (33d) termina em <b>…47709</b> (${CCNT[3]}/71 livros). Win10/11 arredonda p/ <b>…4771</b>.`,`Win98 (33d) ends in <b>…47709</b> (${CCNT[3]}/71 books). Win10/11 rounds to <b>…4771</b>.`)}
 ];
-let cTm=0;
+let cTm=0, curCS=1, curB6=null;
 const rCalc=s=>{
-  const x=CSTEPS[s]; E.lcdStep.textContent=x.lb; E.lcdLen.textContent=x.k?C[x.k].length+' dígitos úteis':'1 dígito';
+  curCS=s; const x=getCSteps()[s]; E.lcdStep.textContent=x.lb; E.lcdLen.textContent=x.k?C[x.k].length+T(' dígitos úteis',' usable digits'):T('1 dígito','1 digit');
   E.lcdVal.innerHTML=x.tl?x.d.slice(0,-x.tl.length)+`<span class="tail">${x.tl}</span>`:x.d;
-  E.winDiff.innerHTML=x.k?`<b>Impressão Digital Win98 vs Win11:</b> ${x.nt}<br><span class="mono" style="opacity:.75">Win11 (32d): ${x.w}</span>`:x.nt;
+  E.winDiff.innerHTML=x.k?`<b>${T('Impressão Digital Win98 vs Win11:','Win98 vs Win11 Fingerprint:')}</b> ${x.nt}<br><span class="mono" style="opacity:.75">Win11 (32d): ${x.w}</span>`:x.nt;
   [...E.calcKeys.children].forEach((b,i)=>{b.classList.toggle('done',i<=s&&s>0);b.classList.toggle('next',i===s+1||(!s&&i===1))});
   document.querySelectorAll('.scr').forEach(el=>el.classList.toggle('act',el.dataset.k===x.k));
 };
 E.calcKeys.onclick=e=>{const b=e.target.closest('[data-k]');if(b){clearInterval(cTm);rCalc(+b.dataset.k)}};
 E.calcRst.onclick=()=>{clearInterval(cTm);rCalc(0)};
 E.calcAuto.onclick=()=>{clearInterval(cTm);rCalc(0);let i=0;cTm=setInterval(()=>{if(++i<=4)rCalc(i);else clearInterval(cTm)},620)};
-E.origKpis.innerHTML=[[MODES.opt.totOps,'recortes totais (era 640)'],[MODES.opt.litOps,'literais manuais (100% cópia)'],[pc(MODES.strict.covDig/11408*100),'cobertura rigor ≥4d/≥6d'],[pc(DS_R.fbP),'proibidos (acaso = 20,0%)']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
-E.scrList.innerHTML=CK.map((k,i)=>{const tl=CSTEPS[i+1].tl;return`<div class="scr" data-k="${k}"><div class="bet"><span class="ey">Tela ${k} · ${CL[k]}</span><span class="xs mut"><b>${DS_R.sHit[k]}/71</b> livros (≥6d) · ${C[k].length}d</span></div><div class="scr-d">${C[k].slice(0,-tl.length)}<span class="hi">${tl}</span></div></div>`}).join('');
-E.scrList.onclick=e=>{const el=e.target.closest('.scr');if(el)rCalc(CK.indexOf(el.dataset.k)+1)};
 
 const B6T=[['t1',0,4,'#fde047','#141513'],['t2',4,10,'#fbbf24','#141513'],['t3',10,15,'#f59e0b','#fff'],['t4',15,17,'#fb923c','#141513'],['t5',17,32,'#ea580c','#fff'],['t6',32,34,'#c2410c','#fff']];
 const B6B=[['t1','T',0,4,'#fde047','#141513'],['s1','S',6,17,'#dbeafe','#1e40af'],['t3','T',10,15,'#f59e0b','#fff'],['t6','T',32,34,'#c2410c','#fff'],['s2','S',3,6,'#bfdbfe','#1e3a8a'],['t5','T',17,32,'#ea580c','#fff'],['t5','T',20,22,'#fed7aa','#7c2d12'],['s3','S',17,21,'#93c5fd','#1e3a8a'],['t4','T',15,17,'#fb923c','#141513'],['t2','T',4,10,'#fbbf24','#141513'],['l1','L',0,9,'#dcfce7','#166534']];
 E.b6Tan.innerHTML=B6T.map(([id,a,b,bg,fg])=>`<span class="b6-tok" data-b6="${id}" style="background:${bg};color:${fg}">${C.T.slice(a,b)}<small>T[${a+1}..${b}]</small></span>`).join('');
 E.b6Book.innerHTML=B6B.map(([id,s,a,b,bg,fg],i)=>`<span class="b6-tok" data-b6="${id}" data-idx="${i}" style="background:${bg};color:${fg}">${C[s].slice(a,b)}<small>${s}[${a+1}..${b}]</small></span>`).join('');
-const hiB6=(id,ix)=>{document.querySelectorAll('.b6-tok').forEach(e=>e.classList.toggle('on',e.dataset.b6===id));const x=ix!=null?B6B[ix]:B6B.find(q=>q[0]===id);if(x)E.b6Msg.innerHTML=`Bloco <b class="mono">${C[x[1]].slice(x[2],x[3])}</b> (${x[3]-x[2]}d) — copiado de <b>${x[1]}[${x[2]+1}..${x[3]}] (${CL[x[1]]})</b> e colado no Livro #6.`};
+const rB6Msg=()=>{
+  if(curB6==='done')E.b6Msg.innerHTML=T('<b>✓ 63/63 dígitos montados — 100% idêntico ao Livro #6 de Hellgate!</b>','<b>✓ 63/63 digits assembled — 100% identical to Hellgate Book #6!</b>');
+  else if(curB6){const x=curB6.ix!=null?B6B[curB6.ix]:B6B.find(q=>q[0]===curB6.id);if(x)E.b6Msg.innerHTML=T(`Bloco <b class="mono">${C[x[1]].slice(x[2],x[3])}</b> (${x[3]-x[2]}d) — copiado de <b>${x[1]}[${x[2]+1}..${x[3]}] (${CL[x[1]]})</b> e colado no Livro #6.`,`Block <b class="mono">${C[x[1]].slice(x[2],x[3])}</b> (${x[3]-x[2]}d) — copied from <b>${x[1]}[${x[2]+1}..${x[3]}] (${CL[x[1]]})</b> and pasted into Book #6.`)}
+  else E.b6Msg.textContent=T('Clique em qualquer bloco para ver de onde ele veio e onde caiu.','Click any block to see where it came from and where it landed.');
+};
+const hiB6=(id,ix)=>{curB6={id,ix};document.querySelectorAll('.b6-tok').forEach(e=>e.classList.toggle('on',e.dataset.b6===id));rB6Msg()};
 E.b6Tan.onclick=E.b6Book.onclick=e=>{const el=e.target.closest('.b6-tok');if(el)hiB6(el.dataset.b6,el.dataset.idx)};
-let b6T=0; E.b6Anim.onclick=()=>{clearInterval(b6T);const els=[...E.b6Book.children];els.forEach(e=>e.style.opacity='.12');let i=0;b6T=setInterval(()=>{if(i<els.length){els[i].style.opacity='1';hiB6(els[i].dataset.b6,i);i++}else{clearInterval(b6T);E.b6Msg.innerHTML='<b>✓ 63/63 dígitos montados — 100% idêntico ao Livro #6 de Hellgate!</b>'}},320)};
-E.goPlayBtn.onclick=()=>goTab('play'); rCalc(1);
+let b6T=0; E.b6Anim.onclick=()=>{clearInterval(b6T);const els=[...E.b6Book.children];els.forEach(e=>e.style.opacity='.12');let i=0;b6T=setInterval(()=>{if(i<els.length){els[i].style.opacity='1';hiB6(els[i].dataset.b6,i);i++}else{clearInterval(b6T);curB6='done';rB6Msg()}},320)};
+E.goPlayBtn.onclick=()=>goTab('play');
+const renderOrig=()=>{
+  const st=getCSteps();
+  E.origKpis.innerHTML=[[MODES.opt.totOps,T('recortes totais (era 640)','total slices (was 640)')],[MODES.opt.litOps,T('literais manuais (100% cópia)','manual literals (100% copy)')],[pc(MODES.strict.covDig/11408*100),T('cobertura rigor ≥4d/≥6d','strict coverage ≥4d/≥6d')],[pc(DS_R.fbP),T('proibidos (acaso = 20,0%)','forbidden (random = 20.0%)')]].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  E.scrList.innerHTML=CK.map((k,i)=>{const tl=st[i+1].tl;return`<div class="scr" data-k="${k}"><div class="bet"><span class="ey">${T('Tela','Screen')} ${k} · ${CL[k]}</span><span class="xs mut"><b>${DS_R.sHit[k]}/71</b> ${T('livros','books')} (≥6d) · ${C[k].length}d</span></div><div class="scr-d">${C[k].slice(0,-tl.length)}<span class="hi">${tl}</span></div></div>`}).join('');
+  rCalc(curCS); rB6Msg();
+};
+E.scrList.onclick=e=>{const el=e.target.closest('.scr');if(el)rCalc(CK.indexOf(el.dataset.k)+1)};
 
 /* 7. Tab 2 — Player 71/71 com DOM O(1) */
 let mk='opt', M=MODES.opt, bi=0, oi=0, tm=0, pl=0, pBi=-1, pOi=-1, SEEN=new Uint8Array(71), rows=[], dSp=[], dEm, dRm, sCh=[];
-const MN={opt:'SAM + DP Exata + evalRange O(Δ): 0 literais manuais (100% Ctrl+C/V).',strict:'Anti-overfitting: só permite Calc ≥4d e Livro/Auto ≥6d. Sem atalhos de 2d/3d.',v3:'Receita clássica 5.html (640 ops, 3 literais) para comparação transparente.'};
-const setP=()=>E.playBtn.innerHTML=`<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="${pl?'M2 1.5h3v9H2zM7 1.5h3v9H7z':'M3 1.5v9l7-4.5z'}"/></svg><span>${pl?'PAUSAR':'REPRODUZIR'}</span>`;
+const MN=k=>k==='opt'?T('SAM + DP Exata + evalRange O(Δ): 0 literais manuais (100% Ctrl+C/V).','SAM + Exact DP + O(Δ) evalRange: 0 manual literals (100% Ctrl+C/V).'):k==='strict'?T('Anti-overfitting: só permite Calc ≥4d e Livro/Auto ≥6d. Sem atalhos de 2d/3d.','Anti-overfitting: allows only Calc ≥4d and Book/Self ≥6d. No 2d/3d shortcuts.'):T('Receita clássica 5.html (640 ops, 3 literais) para comparação transparente.','Classic v3 recipe (640 ops, 3 literals) for transparent comparison.');
+const setP=()=>E.playBtn.innerHTML=`<svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="${pl?'M2 1.5h3v9H2zM7 1.5h3v9H7z':'M3 1.5v9l7-4.5z'}"/></svg><span>${pl?T('PAUSAR','PAUSE'):T('REPRODUZIR','PLAY')}</span>`;
 const stopP=()=>{clearTimeout(tm);tm=pl=0;setP()};
-function loadM(k,row){
-  stopP(); mk=k; M=MODES[k]; SEEN=new Uint8Array(71); pBi=pOi=-1;
-  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===k));
-  E.modeNote.textContent=MN[k]; E.mOp.textContent=nf(M.totOps);
-  E.mLit.textContent=k==='strict'?`${nf(M.litDig)}d (${M.litOps} gaps)`:`${M.litOps}`;
+function renderModeUI(){
+  E.optBtn.textContent=T(`⚡ Ótima (${MODES.opt.litOps} literais)`,`⚡ Optimal (${MODES.opt.litOps} literals)`);
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===mk));
+  E.modeNote.textContent=MN(mk); E.mOp.textContent=nf(M.totOps);
+  E.mLit.textContent=mk==='strict'?`${nf(M.litDig)}d (${M.litOps} gaps)`:`${M.litOps}`;
   E.mCov.textContent=pc(M.covDig/M.totDig*100);
-  E.bList.innerHTML=M.BOOKS.map((b,i)=>`<button class="brow" data-b="${i}"><span class="xs mono mut" style="font-weight:800">${p2(i+1)}</span><span><b>Registro #${b.row}</b><small>Est. ${b.shelf} · ${b.ops.length} ops${b.cnt.lit?` · ${b.cnt.lit}r`:''}</small></span><span class="xs mono mut">${b.len}d</span></button>`).join('');
-  rows=[...E.bList.children]; bi=row?Math.max(0,M.BOOKS.findIndex(b=>b.row===row)):0; oi=0; rPlay();
+  E.bList.innerHTML=M.BOOKS.map((b,i)=>`<button class="brow" data-b="${i}"><span class="xs mono mut" style="font-weight:800">${p2(i+1)}</span><span><b>${T('Registro','Record')} #${b.row}</b><small>${T('Est.','Sh.')} ${b.shelf} · ${b.ops.length} ops${b.cnt.lit?` · ${b.cnt.lit}r`:''}</small></span><span class="xs mono mut">${SEEN[i]?'<b style="color:var(--ok)">✓</b>':b.len+'d'}</span></button>`).join('');
+  rows=[...E.bList.children]; pBi=pOi=-1; rPlay();
+}
+function loadM(k,row){
+  stopP(); mk=k; M=MODES[k]; SEEN=new Uint8Array(71);
+  bi=row?Math.max(0,M.BOOKS.findIndex(b=>b.row===row)):0; oi=0; renderModeUI();
 }
 const mkSn=i=>{SEEN[i]=1;if(rows[i])rows[i].lastElementChild.innerHTML='<b style="color:var(--ok)">✓</b>'};
 function rPlay(){
   const b=M.BOOKS[bi], op=b.ops[oi]||null, dn=oi>=b.ops.length;
   if(bi!==pBi){
     if(pBi>=0&&rows[pBi])rows[pBi].classList.remove('act');
-    rows[bi].classList.add('act'); rows[bi].scrollIntoView({block:'nearest'}); pBi=bi; pOi=-1;
-    E.sTag.textContent=`CONSTRUÇÃO ${p2(bi+1)} / 71`; E.bTit.textContent=`Registro #${b.row}`;
-    E.bInf.textContent=`Estante ${b.shelf} · ${nf(b.len)} dígitos · ${b.ops.length} ops (${b.cnt.calc} Calc · ${b.cnt.book} Livro · ${b.cnt.self} Auto${b.cnt.lit?` · ${b.cnt.lit} Res`:''})`;
+    rows[bi].classList.add('act'); if(curTab==='play')rows[bi].scrollIntoView({block:'nearest'}); pBi=bi; pOi=-1;
+    E.sTag.textContent=`${T('CONSTRUÇÃO','BUILD')} ${p2(bi+1)} / 71`; E.bTit.textContent=`${T('Registro','Record')} #${b.row}`;
+    E.bInf.textContent=`${T('Estante','Shelf')} ${b.shelf} · ${nf(b.len)} ${T('dígitos','digits')} · ${b.ops.length} ops (${b.cnt.calc} Calc · ${b.cnt.book} ${T('Livro','Book')} · ${b.cnt.self} ${T('Auto','Self')}${b.cnt.lit?` · ${b.cnt.lit} Res`:''})`;
     E.mBk.textContent=`${p2(bi+1)}/71`;
-    E.bDig.innerHTML='<span class="emp">Aguardando primeira colagem (Ctrl+V)…</span>'+b.ops.map((o,i)=>`<span data-i="${i}" title="Op ${i+1} (${o.src} · ${o.L}d)">${o.t}</span>`).join('')+'<span class="rem"></span>';
+    E.bDig.innerHTML=`<span class="emp">${T('Aguardando primeira colagem (Ctrl+V)…','Awaiting first paste (Ctrl+V)…')}</span>`+b.ops.map((o,i)=>`<span data-i="${i}" title="Op ${i+1} (${o.src} · ${o.L}d)">${o.t}</span>`).join('')+'<span class="rem"></span>';
     dEm=E.bDig.firstChild; dRm=E.bDig.lastChild; dSp=[...E.bDig.querySelectorAll('[data-i]')];
     E.oStr.innerHTML=b.ops.map((o,i)=>`<button class="${o.tp==='lit'?'ch lit':'ch'}" data-b="${o.tp==='lit'?'ch lit':'ch'}" data-o="${i}">${p2(i+1)} ${o.src}·${o.L}</button>`).join('');
     sCh=[...E.oStr.children];
@@ -616,75 +684,75 @@ function rPlay(){
     sCh[i].className=sCh[i].dataset.b+(i<oi?' past':i===oi?' act':' fut');
   }
   pOi=oi;
-  E.bSts.textContent=dn?'100% · EXATO':'EM CONSTRUÇÃO'; E.bSts.className='bdg '+(dn?'ok':'am');
+  E.bSts.textContent=dn?T('100% · EXATO','100% · EXACT'):T('EM CONSTRUÇÃO','BUILDING'); E.bSts.className='bdg '+(dn?'ok':'am');
   E.bCnt.textContent=`${nf(bL)} / ${nf(b.len)}d`; E.bPct.textContent=pc(bp); E.bBar.style.width=bp+'%';
-  E.bSay.textContent=dn?'Livro montado · igualdade 100% com o jogo':!oi?'Pronto para iniciar':`${oi} operação(ões) aplicada(s)`; E.oCnt.textContent=`${oi} / ${b.ops.length}`;
-  const sb=op?.tp==='book'?M.BY[op.sb]:null;
-  E.aTit.textContent=!op?'Livro concluído':TP[op.tp][0]+(op.tp==='calc'?op.src:'');
-  if(sb)E.sSub.innerHTML=`<button class="lnk" data-go="${sb.step-1}">Registro #${op.sb} ↗</button> · passo ${sb.step} · Ctrl+C direto`;
-  else E.sSub.textContent=!op?'Resultado integral verificado':op.tp==='calc'?CL[op.src]+' · Win98 (33 sig)':op.tp==='self'?'Trecho já colado neste mesmo livro':mk==='strict'?'Fora do limiar neste modo (veja Ótima)':'Sem cobertura ≥2d';
+  E.bSay.textContent=dn?T('Livro montado · igualdade 100% com o jogo','Book assembled · 100% exact match with game'):!oi?T('Pronto para iniciar','Ready to start'):T(`${oi} operação(ões) aplicada(s)`,`${oi} operation(s) applied`); E.oCnt.textContent=`${oi} / ${b.ops.length}`;
+  const sb=op?.tp==='book'?M.BY[op.sb]:null, oTp=op?tp(op.tp):null;
+  E.aTit.textContent=!op?T('Livro concluído','Book completed'):oTp[0]+(op.tp==='calc'?op.src:'');
+  if(sb)E.sSub.innerHTML=`<button class="lnk" data-go="${sb.step-1}">${T('Registro','Record')} #${op.sb} ↗</button> · ${T('passo','step')} ${sb.step} · ${T('Ctrl+C direto','direct Ctrl+C')}`;
+  else E.sSub.textContent=!op?T('Resultado integral verificado','Full result verified'):op.tp==='calc'?CL[op.src]+' · Win98 (33 sig)':op.tp==='self'?T('Trecho já colado neste mesmo livro','Slice already pasted in this book'):mk==='strict'?T('Fora do limiar neste modo (veja Ótima)','Below threshold in this mode (see Optimal)'):T('Sem cobertura ≥2d','No ≥2d match');
   E.sDig.innerHTML=!op?b.text:op.tp==='lit'?`<span class="hi">${op.t}</span>`:hi(op.tp==='calc'?C[op.src]:sb?sb.text:b.text.slice(0,op.d0),op.s0,op.e0);
-  E.sRng.textContent=!op?'Livro completo':op.tp==='lit'?`${op.L}d ${mk==='strict'?'residual':'literal'}`:`Posições ${op.s0+1}–${op.e0} ${op.tp==='calc'?'da tela '+op.src:sb?'do Registro #'+op.sb:'do prefixo'}`;
+  E.sRng.textContent=!op?T('Livro completo','Complete book'):op.tp==='lit'?`${op.L}d ${mk==='strict'?'residual':'literal'}`:T(`Posições ${op.s0+1}–${op.e0} ${op.tp==='calc'?'da tela '+op.src:sb?'do Registro #'+op.sb:'do prefixo'}`,`Positions ${op.s0+1}–${op.e0} ${op.tp==='calc'?'of screen '+op.src:sb?'of Record #'+op.sb:'of prefix'}`);
   E.oNum.textContent=op?`OP ${p2(op.n)} / ${p2(b.ops.length)}`:'✓ 100%';
   E.prfBox.className='prf'+(op?.tp==='lit'?' warn':'');
-  E.pTit.textContent=!op?'71/71 · IGUALDADE LITERAL':op.tp==='lit'?(mk==='strict'?'RESIDUAL (FORA DO LIMIAR RIGOR)':'LITERAL INSERIDO'):'CTRL+C IDÊNTICO · ENCAIXE EXATO';
-  E.pTxt.innerHTML=(!op?'Todas as operações reaplicadas com 0 divergências.':op.tp==='lit'?(mk==='strict'?`Trecho de <b>${op.L}d</b> curto demais p/ limiar ≥4d/≥6d (no Modo Ótimo é coberto 100% sem literais).`:`Trecho isolado de <b>${op.L}d</b>.`):`Bloco de <b>${op.L}d</b> entra exato em <b>${op.d0+1}–${op.d1}</b>.`)+(op?.fb?`<br><b>✂️ Costura gera bigrama proibido:</b> <span class="mono">${op.fb}</span>`:'');
+  E.pTit.textContent=!op?T('71/71 · IGUALDADE LITERAL','71/71 · EXACT MATCH'):op.tp==='lit'?(mk==='strict'?T('RESIDUAL (FORA DO LIMIAR RIGOR)','RESIDUAL (BELOW STRICT THRESHOLD)'):T('LITERAL INSERIDO','LITERAL INSERTED')):T('CTRL+C IDÊNTICO · ENCAIXE EXATO','IDENTICAL CTRL+C · EXACT FIT');
+  E.pTxt.innerHTML=(!op?T('Todas as operações reaplicadas com 0 divergências.','All operations reapplied with 0 discrepancies.'):op.tp==='lit'?(mk==='strict'?T(`Trecho de <b>${op.L}d</b> curto demais p/ limiar ≥4d/≥6d (no Modo Ótimo é coberto 100% sem literais).`,`Slice of <b>${op.L}d</b> too short for ≥4d/≥6d threshold (100% covered with 0 literals in Optimal Mode).`):T(`Trecho isolado de <b>${op.L}d</b>.`,`Isolated <b>${op.L}d</b> slice.`)):T(`Bloco de <b>${op.L}d</b> entra exato em <b>${op.d0+1}–${op.d1}</b>.`,`<b>${op.L}d</b> block fits exact at <b>${op.d0+1}–${op.d1}</b>.`))+(op?.fb?`<br><b>${T('✂️ Costura gera bigrama proibido:','✂️ Seam creates forbidden bigram:')}</b> <span class="mono">${op.fb}</span>`:'');
   E.fLen.textContent=nf(op?op.L:b.len)+'d'; E.fDst.textContent=op?`${op.d0+1}–${op.d1}`:`1–${b.len}`;
-  E.fSrc.textContent=op&&op.tp!=='lit'?`${op.s0+1}–${op.e0}`:op?'—':'total'; E.fTyp.textContent=op?TP[op.tp][1]:'Final';
+  E.fSrc.textContent=op&&op.tp!=='lit'?`${op.s0+1}–${op.e0}`:op?'—':'total'; E.fTyp.textContent=op?oTp[1]:'Final';
   const gD=M.pref[bi]+oi, gP=gD/M.totOps*100, sOp=Math.min(M.pref[bi]+(dn?b.ops.length:oi+1),M.totOps);
   E.gBar.style.width=gP+'%'; E.gPct.textContent=pc(gP);
-  E.gLbl.textContent=`LIVRO ${p2(bi+1)} DE 71 · OPERAÇÃO ${String(Math.max(1,sOp)).padStart(3,0)} DE ${M.totOps}`;
+  E.gLbl.textContent=T(`LIVRO ${p2(bi+1)} DE 71 · OPERAÇÃO ${String(Math.max(1,sOp)).padStart(3,0)} DE ${M.totOps}`,`BOOK ${p2(bi+1)} OF 71 · OPERATION ${String(Math.max(1,sOp)).padStart(3,0)} OF ${M.totOps}`);
   E.pBk.disabled=!bi; E.nBk.disabled=bi===70; E.pSt.disabled=!bi&&!oi; E.nSt.disabled=bi===70&&dn;
 }
 const goBk=n=>{if(n>=0&&n<71){bi=n;oi=0;rPlay()}};
 const jmpR=r=>{goTab('play');const i=M.BOOKS.findIndex(b=>b.row===r);if(i>=0)goBk(i)};
 const nxt=()=>{const b=M.BOOKS[bi];if(oi<b.ops.length){if(++oi===b.ops.length)mkSn(bi);rPlay();return 1}if(bi<70){goBk(bi+1);return 1}return 0};
 const prv=()=>{if(oi>0){oi--;rPlay();return 1}if(bi>0){bi--;oi=M.BOOKS[bi].ops.length;rPlay();return 1}return 0};
-const tck=()=>{if(pl)nxt()?tm=setTimeout(tck,+E.spd.value):(stopP(),say('Demonstração concluída: 71/71 livros exatos.'))};
+const tck=()=>{if(pl)nxt()?tm=setTimeout(tck,+E.spd.value):(stopP(),say(T('Demonstração concluída: 71/71 livros exatos.','Demo complete: 71/71 exact books.')))};
 const togP=()=>{if(pl)return stopP();if(bi===70&&oi>=M.BOOKS[70].ops.length)goBk(0);pl=1;setP();tm=setTimeout(tck,200)};
 E.modeSeg.onclick=e=>{const b=e.target.closest('[data-m]');if(b&&b.dataset.m!==mk)loadM(b.dataset.m,M.BOOKS[bi].row)};
 E.bList.onclick=e=>{const b=e.target.closest('[data-b]');if(b){stopP();goBk(+b.dataset.b)}};
 E.oStr.onclick=e=>{const b=e.target.closest('[data-o]');if(b){stopP();oi=+b.dataset.o;rPlay()}};
 E.bDig.onclick=e=>{const s=e.target.closest('[data-i]');if(s){stopP();oi=+s.dataset.i;rPlay()}};
-E.sSub.onclick=e=>{const g=e.target.closest('[data-go]');if(g){stopP();goBk(+g.dataset.go);say(`Saltou para Registro #${M.BOOKS[bi].row}`)}};
+E.sSub.onclick=e=>{const g=e.target.closest('[data-go]');if(g){stopP();goBk(+g.dataset.go);say(`${T('Saltou para Registro','Jumped to Record')} #${M.BOOKS[bi].row}`)}};
 E.playBtn.onclick=togP; E.pSt.onclick=()=>{stopP();prv()}; E.nSt.onclick=()=>{stopP();nxt()};
 E.pBk.onclick=()=>{stopP();goBk(bi-1)}; E.nBk.onclick=()=>{stopP();goBk(bi+1)};
-E.cpBk.onclick=()=>cp(M.BOOKS[bi].text,`Registro #${M.BOOKS[bi].row} copiado (${M.BOOKS[bi].len}d)`);
-E.rst.onclick=()=>{loadM(mk);say('Reiniciado no primeiro livro.')};
-const dMap=(q='')=>{const f=q.trim().toLowerCase();E.ovMode.textContent=mk==='opt'?`Ótima ${M.litOps}-lit`:mk==='strict'?'Rigor ≥4d/≥6d':'Clássica v3';E.ovG.innerHTML=M.BOOKS.map((b,i)=>{if(f&&!`${b.step} reg ${b.row} #${b.row} est ${b.shelf} ${b.cnt.lit?'lit':''}`.includes(f))return'';const s=SEEN[i],p=s?100:i===bi?oi/b.ops.length*100:0;return`<button class="ovi col" data-j="${i}"><div class="bet" style="width:100%"><b>${p2(i+1)} · #${b.row}</b><span class="xs mono mut">${s?'✓':b.len+'d'}</span></div><small class="xs mut">Est. ${b.shelf} · ${b.ops.length} ops</small><small class="xs mono mut">${b.cnt.calc}C · ${b.cnt.book}B · ${b.cnt.self}S${b.cnt.lit?` · ${b.cnt.lit}R`:''}</small><div class="bar" style="width:100%;height:3px;margin-top:3px"><i style="width:${p}%"></i></div></button>`}).join('')};
+E.cpBk.onclick=()=>cp(M.BOOKS[bi].text,T(`Registro #${M.BOOKS[bi].row} copiado (${M.BOOKS[bi].len}d)`,`Record #${M.BOOKS[bi].row} copied (${M.BOOKS[bi].len}d)`));
+E.rst.onclick=()=>{loadM(mk);say(T('Reiniciado no primeiro livro.','Restarted at first book.'))};
+const dMap=(q='')=>{const f=q.trim().toLowerCase();E.ovMode.textContent=mk==='opt'?T(`Ótima ${M.litOps}-lit`,`Optimal ${M.litOps}-lit`):mk==='strict'?T('Rigor ≥4d/≥6d','Strict ≥4d/≥6d'):T('Clássica v3','Classic v3');E.ovG.innerHTML=M.BOOKS.map((b,i)=>{if(f&&!`${b.step} reg rec ${b.row} #${b.row} est sh shelf ${b.shelf} ${b.cnt.lit?'lit':''}`.includes(f))return'';const s=SEEN[i],p=s?100:i===bi?oi/b.ops.length*100:0;return`<button class="ovi col" data-j="${i}"><div class="bet" style="width:100%"><b>${p2(i+1)} · #${b.row}</b><span class="xs mono mut">${s?'✓':b.len+'d'}</span></div><small class="xs mut">${T('Est.','Sh.')} ${b.shelf} · ${b.ops.length} ops</small><small class="xs mono mut">${b.cnt.calc}C · ${b.cnt.book}B · ${b.cnt.self}S${b.cnt.lit?` · ${b.cnt.lit}R`:''}</small><div class="bar" style="width:100%;height:3px;margin-top:3px"><i style="width:${p}%"></i></div></button>`}).join('')};
 E.oAll.onclick=()=>{stopP();E.ovQ.value='';dMap();E.ov.showModal()};
 E.ovQ.oninput=e=>dMap(e.target.value); E.ovG.onclick=e=>{const b=e.target.closest('[data-j]');if(b){E.ov.close();goBk(+b.dataset.j)}};
 
 /* 8. Tab 3 — Lorezinho × zz6 */
 const ZS={tab:'swp',q:'',cmp:0,a:62,b:63};
-const mQ=(b,q)=>!q||`#${b.id}`===q||`${b.id}`===q||`est.${b.shelf}`.includes(q)||`estante ${b.shelf}`.includes(q)||b.t.includes(q);
-const hSg=(b,bl,A,pid)=>{let h='',c=0;for(const x of bl){const s=A?x.sA:x.sB,e=A?x.eA:x.eB;if(s>c)h+=`<span class="gap">${b.t.slice(c,s)}</span>`;h+=`<span class="blk${x.L<8?' sep':''}" data-p="${pid}" data-o="${x.oA}" style="background:${x.c[0]};color:${x.c[1]}" title="Bloco #${x.oA+1} (${x.L}d)">${b.t.slice(s,e)}</span>`;c=e}return h+(c<b.t.length?`<span class="gap">${b.t.slice(c)}</span>`:'')};
-const zCard=(p,i,bg)=>{const pid=`${p.A.id}-${p.B.id}-${i}`;return`<div class="zcard"><div class="bet" style="margin-bottom:8px"><div class="row">${bg}<span class="xs mono mut">${p.bl.length} blocos · ${p.inv} inversões · ${(p.covMin*100).toFixed(1)}% do menor</span></div><div class="row"><button class="btn sm" data-pl="${p.A.id}">▶ #${p.A.id}</button><button class="btn sm" data-pl="${p.B.id}">▶ #${p.B.id}</button><button class="btn sm" data-cp="${p.A.id},${p.B.id}">🔬 A×B</button></div></div><div class="ey">LIVRO #${p.A.id} (Est. ${p.A.shelf} · ${p.A.t.length}d)</div><div class="zdig">${hSg(p.A,p.bl,1,pid)}</div><div class="ey">LIVRO #${p.B.id} (Est. ${p.B.shelf} · ${p.B.t.length}d)</div><div class="zdig">${hSg(p.B,p.byB,0,pid)}</div><div class="znote">Permutação de blocos: <b>[${p.bl.map(x=>x.oA+1).join(' → ')}] ⟹ [${p.byB.map(x=>x.oA+1).join(' → ')}]</b>${p.seps.length?` · Cortes &lt;8d: ${p.seps.map(x=>x.t).join(', ')}`:''}</div></div>`};
+const mQ=(b,q)=>!q||`#${b.id}`===q||`${b.id}`===q||`est.${b.shelf}`.includes(q)||`estante ${b.shelf}`.includes(q)||`sh.${b.shelf}`.includes(q)||`shelf ${b.shelf}`.includes(q)||b.t.includes(q);
+const hSg=(b,bl,A,pid)=>{let h='',c=0;for(const x of bl){const s=A?x.sA:x.sB,e=A?x.eA:x.eB;if(s>c)h+=`<span class="gap">${b.t.slice(c,s)}</span>`;h+=`<span class="blk${x.L<8?' sep':''}" data-p="${pid}" data-o="${x.oA}" style="background:${x.c[0]};color:${x.c[1]}" title="${T('Bloco','Block')} #${x.oA+1} (${x.L}d)">${b.t.slice(s,e)}</span>`;c=e}return h+(c<b.t.length?`<span class="gap">${b.t.slice(c)}</span>`:'')};
+const zCard=(p,i,bg)=>{const pid=`${p.A.id}-${p.B.id}-${i}`;return`<div class="zcard"><div class="bet" style="margin-bottom:8px"><div class="row">${bg}<span class="xs mono mut">${p.bl.length} ${T('blocos','blocks')} · ${p.inv} ${T('inversões','inversions')} · ${pc(p.covMin*100)} ${T('do menor','of smaller')}</span></div><div class="row"><button class="btn sm" data-pl="${p.A.id}">▶ #${p.A.id}</button><button class="btn sm" data-pl="${p.B.id}">▶ #${p.B.id}</button><button class="btn sm" data-cp="${p.A.id},${p.B.id}">🔬 A×B</button></div></div><div class="ey">${T('LIVRO','BOOK')} #${p.A.id} (${T('Est.','Sh.')} ${p.A.shelf} · ${p.A.t.length}d)</div><div class="zdig">${hSg(p.A,p.bl,1,pid)}</div><div class="ey">${T('LIVRO','BOOK')} #${p.B.id} (${T('Est.','Sh.')} ${p.B.shelf} · ${p.B.t.length}d)</div><div class="zdig">${hSg(p.B,p.byB,0,pid)}</div><div class="znote">${T('Permutação de blocos:','Block permutation:')} <b>[${p.bl.map(x=>x.oA+1).join(' → ')}] ⟹ [${p.byB.map(x=>x.oA+1).join(' → ')}]</b>${p.seps.length?` · ${T('Cortes','Splits')} &lt;8d: ${p.seps.map(x=>x.t).join(', ')}`:''}</div></div>`};
 function drawCmp(){
   const bx=E.zCmpBox; if(!ZS.cmp){bx.hidden=1;bx.innerHTML='';return} bx.hidden=0;
   const A=CBOOKS[ZS.a-1],B=CBOOKS[ZS.b-1],menor=A.t.length<=B.t.length?A:B,maior=menor===A?B:A,r=decomp(A.t,B.t);
-  const opt=id=>CBOOKS.map(b=>`<option value="${b.id}" ${b.id===id?'selected':''}>#${b.id} (E.${b.shelf}, ${b.t.length}d)</option>`).join('');
-  const prs=[['#62×#63 (Sanduíche 272d)',62,63],['#23×#24 (140d)',23,24],['#31×#40 (137d)',31,40],['#64×#68 (151d)',64,68],['#42≡#65 (Clone)',42,65],['#36→#37 (Eco 2×)',36,37],['#31×#57 (Fatia 40d)',31,57],['#30×#70 (Metade)',30,70]];
-  const cls=A.t===B.t?'Clone 100%':!r.inv?(maior.t.includes(menor.t)?'Boneca Russa Contígua':'Em ordem (0 inv)'):r.ana?'Sanduíche 100% (Anagrama)':'Blocos Reordenados';
-  bx.innerHTML=`<div class="bet"><b>🔬 Comparador Livre 1×1 — ${cls}</b><button class="btn sm" data-c0="1">✕ Fechar</button></div><div class="row" style="margin:10px 0"><select data-sl="a">${opt(A.id)}</select><button class="btn sm" data-cp="${ZS.b},${ZS.a}">⇄</button><select data-sl="b">${opt(B.id)}</select></div><div class="row" style="margin-bottom:10px">${prs.map(([l,a,b])=>`<button class="btn sm ${ZS.a===a&&ZS.b===b?'on':''}" data-cp="${a},${b}">${l}</button>`).join('')}</div>${zCard({A,B,menor,maior,...r},999,`<span class="bdg bl">${cls}</span>`)}`;
+  const opt=id=>CBOOKS.map(b=>`<option value="${b.id}" ${b.id===id?'selected':''}>#${b.id} (${T('E.','S.')}${b.shelf}, ${b.t.length}d)</option>`).join('');
+  const prs=[[T('#62×#63 (Sanduíche 272d)','#62×#63 (272d Sandwich)'),62,63],['#23×#24 (140d)',23,24],['#31×#40 (137d)',31,40],['#64×#68 (151d)',64,68],['#42≡#65 (Clone)',42,65],[T('#36→#37 (Eco 2×)','#36→#37 (2× Echo)'),36,37],[T('#31×#57 (Fatia 40d)','#31×#57 (40d Slice)'),31,57],[T('#30×#70 (Metade)','#30×#70 (Half)'),30,70]];
+  const cls=A.t===B.t?T('Clone 100%','100% Clone'):!r.inv?(maior.t.includes(menor.t)?T('Boneca Russa Contígua','Contiguous Russian Doll'):T('Em ordem (0 inv)','In order (0 inv)')):r.ana?T('Sanduíche 100% (Anagrama)','100% Sandwich (Anagram)'):T('Blocos Reordenados','Reordered Blocks');
+  bx.innerHTML=`<div class="bet"><b>🔬 ${T('Comparador Livre 1×1','Free 1×1 Comparator')} — ${cls}</b><button class="btn sm" data-c0="1">✕ ${T('Fechar','Close')}</button></div><div class="row" style="margin:10px 0"><select data-sl="a">${opt(A.id)}</select><button class="btn sm" data-cp="${ZS.b},${ZS.a}">⇄</button><select data-sl="b">${opt(B.id)}</select></div><div class="row" style="margin-bottom:10px">${prs.map(([l,a,b])=>`<button class="btn sm ${ZS.a===a&&ZS.b===b?'on':''}" data-cp="${a},${b}">${l}</button>`).join('')}</div>${zCard({A,B,menor,maior,...r},999,`<span class="bdg bl">${cls}</span>`)}`;
 }
 function drawLore(){
   const Z=getZ(), q=ZS.q.trim().toLowerCase(), fl=a=>!q?a:a.filter(p=>mQ(p.A,q)||mQ(p.B,q));
   const TBS=[
-    ['swp','🥪 Sanduíches 100%',[['Perfeitos (100% mesmos dígitos, blocos ≥8d)',Z.swpP,p=>`<span class="bdg ok">SANDUÍCHE 100% · ${p.A.t.length}d</span>`],['Com separação (<8d)',Z.swpI,p=>`<span class="bdg am">SANDUÍCHE 100% · ${p.A.t.length}d</span>`]]],
-    ['cln','🔁 Clones',[['Clones 100% Idênticos',Z.clnC,p=>`<span class="bdg er">CLONE 100% · ${p.A.t.length}d</span>`],['Clones Parciais (0 inversões)',Z.clnI.slice(0,24),p=>`<span class="bdg bl">${(p.covM*100).toFixed(1)}% igual</span>`]]],
-    ['mat','🪆 Bonecas Russas',[['Contíguas (100% intacto dentro do maior)',Z.matP,p=>`<span class="bdg ok">#${p.menor.id} ⊂ #${p.maior.id}</span>`],['Bonecas Sanduíche (100%/≥90% embaralhado)',[...Z.bSwpP,...Z.bSwpI],p=>`<span class="bdg am">${(p.covMin*100).toFixed(1)}% embaralhado</span>`],['Com Enxerto (0 inversões)',Z.matI,p=>`<span class="bdg bl">${(p.covMin*100).toFixed(1)}% em ordem</span>`]]],
-    ['eco','♻️ Eco, Mosaicos & Cadeias',[]], ['all','📚 Índice 71',[]]
+    ['swp',T('🥪 Sanduíches 100%','🥪 100% Sandwiches'),[[T('Perfeitos (100% mesmos dígitos, blocos ≥8d)','Perfect (100% identical digits, blocks ≥8d)'),Z.swpP,p=>`<span class="bdg ok">${T('SANDUÍCHE 100%','100% SANDWICH')} · ${p.A.t.length}d</span>`],[T('Com separação (<8d)','With split (<8d)'),Z.swpI,p=>`<span class="bdg am">${T('SANDUÍCHE 100%','100% SANDWICH')} · ${p.A.t.length}d</span>`]]],
+    ['cln','🔁 Clones',[[T('Clones 100% Idênticos','100% Identical Clones'),Z.clnC,p=>`<span class="bdg er">${T('CLONE 100%','100% CLONE')} · ${p.A.t.length}d</span>`],[T('Clones Parciais (0 inversões)','Partial Clones (0 inversions)'),Z.clnI.slice(0,24),p=>`<span class="bdg bl">${pc(p.covM*100)} ${T('igual','match')}</span>`]]],
+    ['mat',T('🪆 Bonecas Russas','🪆 Russian Dolls'),[[T('Contíguas (100% intacto dentro do maior)','Contiguous (100% intact inside larger)'),Z.matP,p=>`<span class="bdg ok">#${p.menor.id} ⊂ #${p.maior.id}</span>`],[T('Bonecas Sanduíche (100%/≥90% embaralhado)','Sandwich Dolls (100%/≥90% reordered)'),[...Z.bSwpP,...Z.bSwpI],p=>`<span class="bdg am">${pc(p.covMin*100)} ${T('embaralhado','reordered')}</span>`],[T('Com Enxerto (0 inversões)','With Insert (0 inversions)'),Z.matI,p=>`<span class="bdg bl">${pc(p.covMin*100)} ${T('em ordem','in order')}</span>`]]],
+    ['eco',T('♻️ Eco, Mosaicos & Cadeias','♻️ Echoes, Mosaics & Chains'),[]], ['all',T('📚 Índice 71','📚 Index 71'),[]]
   ];
-  E.loreKpis.innerHTML=[[Z.swpP.length+Z.swpI.length,'Sanduíches 100%'],[Z.clnC.length,'Clones 100%'],[Z.matP.length+Z.matI.length,'Bonecas Russas'],[Z.ecos.length+Z.mosaics.length+Z.supers.length,'Ecos/Mosaicos/Cadeias']].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  E.loreKpis.innerHTML=[[Z.swpP.length+Z.swpI.length,T('Sanduíches 100%','100% Sandwiches')],[Z.clnC.length,T('Clones 100%','100% Clones')],[Z.matP.length+Z.matI.length,T('Bonecas Russas','Russian Dolls')],[Z.ecos.length+Z.mosaics.length+Z.supers.length,T('Ecos/Mosaicos/Cadeias','Echoes/Mosaics/Chains')]].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   E.zTabs.innerHTML=TBS.map(([k,lb,ss])=>{const n=k==='eco'?Z.supers.length+Z.ecos.length+Z.mosaics.length:k==='all'?CBOOKS.filter(b=>mQ(b,q)).length:ss.reduce((s,x)=>s+fl(x[1]).length,0);return`<button class="btn sm ${ZS.tab===k?'on':''}" data-zt="${k}">${lb} <span class="mono" style="opacity:.7">${n}</span></button>`}).join('');
   drawCmp();
   if(ZS.tab==='eco'){
-    E.zView.innerHTML=`<div class="ey" style="margin:8px 0">⛓️ Super-Strings Contíguas (≥14d de sobreposição)</div>${Z.supers.map((s,i)=>`<div class="zcard"><div class="bet" style="margin-bottom:6px"><div class="row"><span class="bdg ok">CADEIA S${i+1} · ${s.t.length}d</span>${s.chain.map((x,k)=>`${k?`<span class="xs mono mut">→(${x.ov}d)</span>`:''}<button class="btn sm" data-pl="${x.id}">#${x.id} E.${x.shelf}</button>`).join('')}</div></div><div class="zdig">${(()=>{let h='',p=0;s.chain.forEach((x,k)=>{const a=x.len-x.ov,c=pCol(k);h+=`<span class="blk" style="background:${c[0]};color:${c[1]}">${s.t.slice(p,p+a)}</span>`;p+=a});return h})()}</div></div>`).join('')}<div class="ey" style="margin:14px 0 8px">♻️ Eco N× (1 livro colado várias vezes noutro)</div>${Z.ecos.map(e=>`<div class="zcard"><div class="bet" style="margin-bottom:6px"><div class="row"><span class="bdg am">ECO ${(e.cov*100).toFixed(1)}%</span><b>#${e.src.id} → #${e.dst.id}</b><span class="xs mut">(${e.segs.length} colagens)</span></div><button class="btn sm" data-cp="${e.src.id},${e.dst.id}">🔬 A×B</button></div><div class="zdig">${(()=>{let h='',c=0;e.segs.forEach((s,i)=>{if(s.s>c)h+=`<span class="gap">${e.dst.t.slice(c,s.s)}</span>`;const k=pCol(i);h+=`<span class="blk" style="background:${k[0]};color:${k[1]}">${e.dst.t.slice(s.s,s.e)}</span>`;c=s.e});return h+(c<e.dst.t.length?`<span class="gap">${e.dst.t.slice(c)}</span>`:'')})()}</div></div>`).join('')}<div class="ey" style="margin:14px 0 8px">🧬 Mosaicos Multi-Livro (fusão de 2–4 livros)</div>${Z.mosaics.map(m=>`<div class="zcard"><div class="row" style="margin-bottom:6px"><span class="bdg ok">MOSAICO ${(m.cov*100).toFixed(1)}%</span><b>#${m.dst.id}</b> ← ${m.parts.map((p,i)=>`<span class="blk" style="background:${pCol(i)[0]};color:${pCol(i)[1]};padding:1px 6px">#${p.src.id} (${p.gain}d)</span>`).join(' + ')}</div><div class="zdig">${(()=>{let h='',c=0;m.segs.forEach(s=>{if(s.s>c)h+=`<span class="gap">${m.dst.t.slice(c,s.s)}</span>`;h+=`<span class="blk" style="background:${s.c[0]};color:${s.c[1]}">${m.dst.t.slice(s.s,s.e)}</span>`;c=s.e});return h+(c<m.dst.t.length?`<span class="gap">${m.dst.t.slice(c)}</span>`:'')})()}</div></div>`).join('')}`;
+    E.zView.innerHTML=`<div class="ey" style="margin:8px 0">${T('⛓️ Super-Strings Contíguas (≥14d de sobreposição)','⛓️ Contiguous Super-Strings (≥14d overlap)')}</div>${Z.supers.map((s,i)=>`<div class="zcard"><div class="bet" style="margin-bottom:6px"><div class="row"><span class="bdg ok">${T('CADEIA','CHAIN')} S${i+1} · ${s.t.length}d</span>${s.chain.map((x,k)=>`${k?`<span class="xs mono mut">→(${x.ov}d)</span>`:''}<button class="btn sm" data-pl="${x.id}">#${x.id} ${T('E.','S.')}${x.shelf}</button>`).join('')}</div></div><div class="zdig">${(()=>{let h='',p=0;s.chain.forEach((x,k)=>{const a=x.len-x.ov,c=pCol(k);h+=`<span class="blk" style="background:${c[0]};color:${c[1]}">${s.t.slice(p,p+a)}</span>`;p+=a});return h})()}</div></div>`).join('')}<div class="ey" style="margin:14px 0 8px">${T('♻️ Eco N× (1 livro colado várias vezes noutro)','♻️ N× Echo (1 book pasted multiple times into another)')}</div>${Z.ecos.map(e=>`<div class="zcard"><div class="bet" style="margin-bottom:6px"><div class="row"><span class="bdg am">${T('ECO','ECHO')} ${pc(e.cov*100)}</span><b>#${e.src.id} → #${e.dst.id}</b><span class="xs mut">(${e.segs.length} ${T('colagens','pastes')})</span></div><button class="btn sm" data-cp="${e.src.id},${e.dst.id}">🔬 A×B</button></div><div class="zdig">${(()=>{let h='',c=0;e.segs.forEach((s,i)=>{if(s.s>c)h+=`<span class="gap">${e.dst.t.slice(c,s.s)}</span>`;const k=pCol(i);h+=`<span class="blk" style="background:${k[0]};color:${k[1]}">${e.dst.t.slice(s.s,s.e)}</span>`;c=s.e});return h+(c<e.dst.t.length?`<span class="gap">${e.dst.t.slice(c)}</span>`:'')})()}</div></div>`).join('')}<div class="ey" style="margin:14px 0 8px">${T('🧬 Mosaicos Multi-Livro (fusão de 2–4 livros)','🧬 Multi-Book Mosaics (2–4 book fusion)')}</div>${Z.mosaics.map(m=>`<div class="zcard"><div class="row" style="margin-bottom:6px"><span class="bdg ok">${T('MOSAICO','MOSAIC')} ${pc(m.cov*100)}</span><b>#${m.dst.id}</b> ← ${m.parts.map((p,i)=>`<span class="blk" style="background:${pCol(i)[0]};color:${pCol(i)[1]};padding:1px 6px">#${p.src.id} (${p.gain}d)</span>`).join(' + ')}</div><div class="zdig">${(()=>{let h='',c=0;m.segs.forEach(s=>{if(s.s>c)h+=`<span class="gap">${m.dst.t.slice(c,s.s)}</span>`;h+=`<span class="blk" style="background:${s.c[0]};color:${s.c[1]}">${m.dst.t.slice(s.s,s.e)}</span>`;c=s.e});return h+(c<m.dst.t.length?`<span class="gap">${m.dst.t.slice(c)}</span>`:'')})()}</div></div>`).join('')}`;
     return;
   }
-  if(ZS.tab==='all'){E.zView.innerHTML=`<div class="card"><table><tr><th>Livro</th><th>Est</th><th>Tam</th><th>Padrões zz6</th><th>Ação</th></tr>${CBOOKS.filter(b=>mQ(b,q)).map(b=>`<tr><td class="mono"><b>#${b.id}</b></td><td>E.${b.shelf}</td><td class="mono">${b.t.length}d</td><td>${[...Z.tags[b.id-1]].map(t=>`<span class="bdg ${t.includes('100%')||t.includes('Puro')||t.includes('Mosaico')?'ok':t.includes('Sanduíche')||t.includes('Eco')?'am':'bl'}">${t}</span>`).join(' ')||'<span class="bdg">Base</span>'}</td><td><button class="btn sm" data-pl="${b.id}">▶ Player</button></td></tr>`).join('')}</table></div>`;return}
-  E.zView.innerHTML=TBS.find(x=>x[0]===ZS.tab)[2].map(([h,ls,fn])=>{const a=fl(ls);return`<div class="ey" style="margin:12px 0 8px">${h} (${a.length})</div>${a.map((p,i)=>zCard(p,i,fn(p))).join('')||'<div class="zcard mut sm">Nenhum par para este filtro.</div>'}`}).join('');
+  if(ZS.tab==='all'){E.zView.innerHTML=`<div class="card"><table><tr><th>${T('Livro','Book')}</th><th>${T('Est','Sh.')}</th><th>${T('Tam','Len')}</th><th>${T('Padrões zz6','zz6 Patterns')}</th><th>${T('Ação','Action')}</th></tr>${CBOOKS.filter(b=>mQ(b,q)).map(b=>`<tr><td class="mono"><b>#${b.id}</b></td><td>${T('E.','S.')}${b.shelf}</td><td class="mono">${b.t.length}d</td><td>${[...Z.tags[b.id-1]].map(t=>`<span class="bdg ${t.includes('100%')||t.includes('Puro')||t.includes('Mosaico')?'ok':t.includes('Sanduíche')||t.includes('Eco')?'am':'bl'}">${trTag(t)}</span>`).join(' ')||'<span class="bdg">Base</span>'}</td><td><button class="btn sm" data-pl="${b.id}">▶ Player</button></td></tr>`).join('')}</table></div>`;return}
+  E.zView.innerHTML=TBS.find(x=>x[0]===ZS.tab)[2].map(([h,ls,fn])=>{const a=fl(ls);return`<div class="ey" style="margin:12px 0 8px">${h} (${a.length})</div>${a.map((p,i)=>zCard(p,i,fn(p))).join('')||`<div class="zcard mut sm">${T('Nenhum par para este filtro.','No pairs match this filter.')}</div>`}`}).join('');
 }
 const onLore=e=>{
   const t=e.target.closest('[data-zt],[data-pl],[data-cp],[data-c0]'); if(!t)return;
@@ -702,79 +770,119 @@ let zT; E.zQ.oninput=e=>{ZS.q=e.target.value;clearTimeout(zT);zT=setTimeout(draw
 const tbl=(h,r)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const buildMD=()=>{
   const CT=getCtrl(), DS=CT.ds, Z=getZ();
-  return[`# 469 · Relatório Forense Completo (v6 · ${BOOT_MS} ms)`,
-    `- **Créditos:** @lorezinho (TibiaBR) + u/001745506493 (r/TibiaMMO)`,
-    `- **SHA-256 canônico (71 linhas est:dígitos):** \`${SHA}\``,
-    `- **Origem (Win98 Calc · DEG · 33 sig figs):** \`1 → tan → sin → dms → ln\``,
+  return[`# ${T(`469 · Relatório Forense Completo (v6 · ${BOOT_MS} ms)`,`469 · Full Forensic Report (v6 · ${BOOT_MS} ms)`)}`,
+    `- **${T('Créditos','Credits')}:** @lorezinho (TibiaBR) + u/001745506493 (r/TibiaMMO)`,
+    `- **${T('SHA-256 canônico (71 linhas est:dígitos)','Canonical SHA-256 (71 lines shelf:digits)')}:** \`${SHA}\``,
+    `- **${T('Origem','Origin')} (Win98 Calc · DEG · 33 sig figs):** \`1 → tan → sin → dms → ln\``,
     `  - \`T\`: \`${W98.T.d}\` (${C.T.length}d)`,`  - \`S\`: \`${W98.S.d}\` (${C.S.length}d)`,`  - \`D\`: \`${W98.D.d}\` (${C.D.length}d)`,`  - \`L\`: \`${W98.L.d}\` (${C.L.length}d)`,
-    `\n## 1. Mesmo Motor: 71 Livros Reais vs Controle Embaralhado`,
-    `| Configuração | Total Ops | Literais / Residuais | Cobertura Cópia | Veredito |`,`| --- | --- | --- | --- | --- |`,
-    `| **v6 Ótima (Reais 71/71)** | **${MODES.opt.totOps}** | **${MODES.opt.litOps} (${MODES.opt.litDig}d)** | **${pc(MODES.opt.covDig/11408*100)}** | 100% Ctrl+C/V |`,
-    `| v3 Clássica (Reais 71/71) | ${V3.totOps} | ${V3.litOps} (${V3.litDig}d) | ${pc(V3.covDig/11408*100)} | Baseline anterior |`,
-    `| **v6 Ótima (Controle Embaralhado)** | **${nf(CT.opt.totOps)}** | **${nf(CT.opt.litOps)} (${nf(CT.opt.litDig)}d)** | ${pc(CT.opt.covDig/11408*100)} | **${(CT.opt.totOps/MODES.opt.totOps).toFixed(1)}× mais ops** |`,
-    `| **Rigor ≥4d/≥6d (Reais)** | **${MODES.strict.totOps}** | ${MODES.strict.litDig}d | **${pc(MODES.strict.covDig/11408*100)}** | Zero truques de 2d |`,
-    `| **Rigor ≥4d/≥6d (Controle)** | ${nf(CT.str.totOps)} | ${nf(CT.str.litDig)}d | ${pc(CT.str.covDig/11408*100)} | Acaso puro |`,
-    `\n## 2. Cobertura Direta da Calculadora (0 cópias entre livros)`,
-    `| Limiar | 71 Reais | Controle Embaralhado | Razão |`,`| --- | --- | --- | --- |`,
-    `| ≥ 4 dígitos | ${pc(DS_R.c4.pct)} (${DS_R.c4.bh}/71) | ${pc(DS.c4.pct)} | ${(DS_R.c4.pct/Math.max(.01,DS.c4.pct)).toFixed(1)}× |`,
-    `| ≥ 6 dígitos | ${pc(DS_R.c6.pct)} (${DS_R.c6.bh}/71) | ${pc(DS.c6.pct)} | ${(DS_R.c6.pct/Math.max(.01,DS.c6.pct)).toFixed(0)}× |`,
-    `| ≥ 8 dígitos | ${pc(DS_R.c8.pct)} (${DS_R.c8.bh}/71) | ${pc(DS.c8.pct)} | ∞ |`,
-    `- **Maior trecho contínuo:** \`${DS_R.mx.t}\` (${DS_R.mx.L} dígitos exatos de \`${CL[DS_R.mx.k]}\` no Livro #${DS_R.mx.bk}).`,
-    `\n## 3. Os 20 Bigramas Proibidos (${[...FORB].join(', ')})`,
-    `- **Esperado ao acaso:** 20,0%`,`- **Controle embaralhado:** ${pc(DS.fbP)} (${nf(DS.fb)}/${nf(DS.pr)})`,
-    `- **71 Livros de Hellgate (global):** **${pc(DS_R.fbP)}** (${nf(DS_R.fb)}/${nf(DS_R.pr)})`,`- **71 Livros (fora de matches ≥4d):** **${pc(DS_R.rfP)}** (${nf(DS_R.rf)}/${nf(DS_R.rp)})`,
-    `\n## 4. Assinatura Lorezinho (zz6)`,
-    `- Sanduíches 100%: **${Z.swpP.length+Z.swpI.length}** · Clones 100%: **${Z.clnC.length}** (#42≡#65) · Bonecas Russas: **${Z.matP.length+Z.matI.length}** · Ecos N×: **${Z.ecos.length}** · Mosaicos: **${Z.mosaics.length}** · Super-Strings: **${Z.supers.length}**`].join('\n');
+    `\n## 1. ${T('Mesmo Motor: 71 Livros Reais vs Controle Embaralhado','Same Engine: 71 Real Books vs Shuffled Control')}`,
+    `| ${T('Configuração | Total Ops | Literais / Residuais | Cobertura Cópia | Veredito','Configuration | Total Ops | Literals / Residuals | Copy Coverage | Verdict')} |`,`| --- | --- | --- | --- | --- |`,
+    `| **${T('v6 Ótima (Reais 71/71)','v6 Optimal (Real 71/71)')}** | **${MODES.opt.totOps}** | **${MODES.opt.litOps} (${MODES.opt.litDig}d)** | **${pc(MODES.opt.covDig/11408*100)}** | 100% Ctrl+C/V |`,
+    `| ${T('v3 Clássica (Reais 71/71)','v3 Classic (Real 71/71)')} | ${V3.totOps} | ${V3.litOps} (${V3.litDig}d) | ${pc(V3.covDig/11408*100)} | ${T('Baseline anterior','Previous baseline')} |`,
+    `| **${T('v6 Ótima (Controle Embaralhado)','v6 Optimal (Shuffled Control)')}** | **${nf(CT.opt.totOps)}** | **${nf(CT.opt.litOps)} (${nf(CT.opt.litDig)}d)** | ${pc(CT.opt.covDig/11408*100)} | **${fx(CT.opt.totOps/MODES.opt.totOps,1)}× ${T('mais ops','more ops')}** |`,
+    `| **${T('Rigor ≥4d/≥6d (Reais)','Strict ≥4d/≥6d (Real)')}** | **${MODES.strict.totOps}** | ${MODES.strict.litDig}d | **${pc(MODES.strict.covDig/11408*100)}** | ${T('Zero truques de 2d','Zero 2d shortcuts')} |`,
+    `| **${T('Rigor ≥4d/≥6d (Controle)','Strict ≥4d/≥6d (Control)')}** | ${nf(CT.str.totOps)} | ${nf(CT.str.litDig)}d | ${pc(CT.str.covDig/11408*100)} | ${T('Acaso puro','Pure chance')} |`,
+    `\n## 2. ${T('Cobertura Direta da Calculadora (0 cópias entre livros)','Direct Calculator Coverage (0 cross-book copies)')}`,
+    `| ${T('Limiar | 71 Reais | Controle Embaralhado | Razão','Threshold | 71 Real | Shuffled Control | Ratio')} |`,`| --- | --- | --- | --- |`,
+    `| ≥ 4 ${T('dígitos','digits')} | ${pc(DS_R.c4.pct)} (${DS_R.c4.bh}/71) | ${pc(DS.c4.pct)} | ${fx(DS_R.c4.pct/Math.max(.01,DS.c4.pct),1)}× |`,
+    `| ≥ 6 ${T('dígitos','digits')} | ${pc(DS_R.c6.pct)} (${DS_R.c6.bh}/71) | ${pc(DS.c6.pct)} | ${fx(DS_R.c6.pct/Math.max(.01,DS.c6.pct),0)}× |`,
+    `| ≥ 8 ${T('dígitos','digits')} | ${pc(DS_R.c8.pct)} (${DS_R.c8.bh}/71) | ${pc(DS.c8.pct)} | ∞ |`,
+    `- **${T('Maior trecho contínuo','Longest continuous run')}:** \`${DS_R.mx.t}\` (${DS_R.mx.L} ${T('dígitos exatos de','exact digits from')} \`${CL[DS_R.mx.k]}\` ${T('no Livro','in Book')} #${DS_R.mx.bk}).`,
+    `\n## 3. ${T('Os 20 Bigramas Proibidos','The 20 Forbidden Bigrams')} (${[...FORB].join(', ')})`,
+    `- **${T('Esperado ao acaso','Expected by chance')}:** ${pc(20)}`,`- **${T('Controle embaralhado','Shuffled control')}:** ${pc(DS.fbP)} (${nf(DS.fb)}/${nf(DS.pr)})`,
+    `- **${T('71 Livros de Hellgate (global)','71 Hellgate Books (overall)')}:** **${pc(DS_R.fbP)}** (${nf(DS_R.fb)}/${nf(DS_R.pr)})`,`- **${T('71 Livros (fora de matches ≥4d)','71 Books (outside ≥4d matches)')}:** **${pc(DS_R.rfP)}** (${nf(DS_R.rf)}/${nf(DS_R.rp)})`,
+    `\n## 4. ${T('Assinatura Lorezinho (zz6)','Lorezinho Signature (zz6)')}`,
+    `- ${T('Sanduíches 100%','100% Sandwiches')}: **${Z.swpP.length+Z.swpI.length}** · ${T('Clones 100%','100% Clones')}: **${Z.clnC.length}** (#42≡#65) · ${T('Bonecas Russas','Russian Dolls')}: **${Z.matP.length+Z.matI.length}** · ${T('Ecos N×','N× Echoes')}: **${Z.ecos.length}** · ${T('Mosaicos','Mosaics')}: **${Z.mosaics.length}** · Super-Strings: **${Z.supers.length}**`].join('\n');
 };
 function drawSci(){
   const CT=getCtrl(), DS=CT.ds;
-  E.sciCompTbl.innerHTML=tbl(['Motor / Corpus','Ops','Literais','Cópia Pura'],[
-    ['<b>⚡ v6 Ótima (Reais)</b>',`<b>${nf(MODES.opt.totOps)}</b>`,`<b style="color:var(--ok)">${MODES.opt.litOps}</b>`,`<b>${pc(MODES.opt.covDig/11408*100)}</b>`],
-    ['📦 v3 Clássica (Reais)',nf(V3.totOps),`${V3.litOps}`,pc(V3.covDig/11408*100)],
-    ['🎲 v6 Ótima (Embaralhado)',`<b style="color:var(--er)">${nf(CT.opt.totOps)}</b>`,`<b style="color:var(--er)">${nf(CT.opt.litOps)}</b>`,pc(CT.opt.covDig/11408*100)],
-    ['<b>🔬 Rigor ≥4d/≥6d (Reais)</b>',`<b>${nf(MODES.strict.totOps)}</b>`,`${nf(MODES.strict.litDig)}d`,`<b style="color:var(--ok)">${pc(MODES.strict.covDig/11408*100)}</b>`],
-    ['🎲 Rigor ≥4d/≥6d (Embaralhado)',nf(CT.str.totOps),`${nf(CT.str.litDig)}d`,`<b style="color:var(--er)">${pc(CT.str.covDig/11408*100)}</b>`]
+  E.sciCompTbl.innerHTML=tbl([T('Motor / Corpus','Engine / Corpus'),'Ops',T('Literais','Literals'),T('Cópia Pura','Pure Copy')],[
+    [`<b>${T('⚡ v6 Ótima (Reais)','⚡ v6 Optimal (Real)')}</b>`,`<b>${nf(MODES.opt.totOps)}</b>`,`<b style="color:var(--ok)">${MODES.opt.litOps}</b>`,`<b>${pc(MODES.opt.covDig/11408*100)}</b>`],
+    [T('📦 v3 Clássica (Reais)','📦 v3 Classic (Real)'),nf(V3.totOps),`${V3.litOps}`,pc(V3.covDig/11408*100)],
+    [T('🎲 v6 Ótima (Embaralhado)','🎲 v6 Optimal (Shuffled)'),`<b style="color:var(--er)">${nf(CT.opt.totOps)}</b>`,`<b style="color:var(--er)">${nf(CT.opt.litOps)}</b>`,pc(CT.opt.covDig/11408*100)],
+    [`<b>${T('🔬 Rigor ≥4d/≥6d (Reais)','🔬 Strict ≥4d/≥6d (Real)')}</b>`,`<b>${nf(MODES.strict.totOps)}</b>`,`${nf(MODES.strict.litDig)}d`,`<b style="color:var(--ok)">${pc(MODES.strict.covDig/11408*100)}</b>`],
+    [T('🎲 Rigor ≥4d/≥6d (Embaralhado)','🎲 Strict ≥4d/≥6d (Shuffled)'),nf(CT.str.totOps),`${nf(CT.str.litDig)}d`,`<b style="color:var(--er)">${pc(CT.str.covDig/11408*100)}</b>`]
   ]);
-  E.sciDirectTbl.innerHTML=tbl(['Limiar direto (T,S,D,L)','71 Reais','Controle','Fator'],[
-    ['≥ 4 dígitos',`<b>${pc(DS_R.c4.pct)}</b> (${DS_R.c4.bh}/71)`,pc(DS.c4.pct),`<b>${(DS_R.c4.pct/Math.max(.01,DS.c4.pct)).toFixed(1)}×</b>`],
-    ['≥ 6 dígitos',`<b>${pc(DS_R.c6.pct)}</b> (${DS_R.c6.bh}/71)`,pc(DS.c6.pct),`<b>${(DS_R.c6.pct/Math.max(.01,DS.c6.pct)).toFixed(0)}×</b>`],
-    ['≥ 8 dígitos',`<b>${pc(DS_R.c8.pct)}</b> (${DS_R.c8.bh}/71)`,pc(DS.c8.pct),DS.c8.cov?'<b>>100×</b>':'<b>∞</b>'],
-    ['≥ 10 dígitos',`<b>${pc(DS_R.c10.pct)}</b> (${DS_R.c10.bh}/71)`,pc(DS.c10.pct),DS.c10.cov?'<b>>500×</b>':'<b>∞</b>']
+  E.sciDirectTbl.innerHTML=tbl([T('Limiar direto (T,S,D,L)','Direct threshold (T,S,D,L)'),T('71 Reais','71 Real'),T('Controle','Control'),T('Fator','Factor')],[
+    [T('≥ 4 dígitos','≥ 4 digits'),`<b>${pc(DS_R.c4.pct)}</b> (${DS_R.c4.bh}/71)`,pc(DS.c4.pct),`<b>${fx(DS_R.c4.pct/Math.max(.01,DS.c4.pct),1)}×</b>`],
+    [T('≥ 6 dígitos','≥ 6 digits'),`<b>${pc(DS_R.c6.pct)}</b> (${DS_R.c6.bh}/71)`,pc(DS.c6.pct),`<b>${fx(DS_R.c6.pct/Math.max(.01,DS.c6.pct),0)}×</b>`],
+    [T('≥ 8 dígitos','≥ 8 digits'),`<b>${pc(DS_R.c8.pct)}</b> (${DS_R.c8.bh}/71)`,pc(DS.c8.pct),DS.c8.cov?'<b>>100×</b>':'<b>∞</b>'],
+    [T('≥ 10 dígitos','≥ 10 digits'),`<b>${pc(DS_R.c10.pct)}</b> (${DS_R.c10.bh}/71)`,pc(DS.c10.pct),DS.c10.cov?'<b>>500×</b>':'<b>∞</b>']
   ]);
-  E.maxRunTxt.textContent=`${DS_R.mx.L} dígitos seguidos idênticos`;
-  E.maxRunSub.innerHTML=`<span class="mono"><b>${DS_R.mx.t}</b></span> — copiado verbatim de <b>${CL[DS_R.mx.k]}</b> no <b>Registro #${DS_R.mx.bk}</b> (Est. ${DS_R.mx.sh}). Maior coincidência no controle embaralhado: apenas <b>${DS.mx.L}d</b>.`;
-  E.forbMeter.innerHTML=[['Acaso teórico (20/100)',20,'#94978f'],['Controle embaralhado',DS.fbP,'#b43412'],['Pós-2001 (digitado à mão)',21.7,'#c2410c'],['71 Livros (fora de ≥4d)',DS_R.rfP,'#d97706'],['71 Livros Hellgate (total)',DS_R.fbP,'#1b6b42']].map(([l,v,c])=>`<div class="mrow"><span>${l}</span><div class="mbar"><i style="width:${Math.min(100,v*3.6)}%;background:${c}"></i></div><b class="mono">${pc(v)}</b></div>`).join('');
-  E.forbMat.innerHTML=Array.from({length:100},(_,i)=>{const g=p2(i),f=FORB.has(g);return`<div class="mc ${f?'forb':''}" title="Bigrama ${g}: ${DS_R.bg[i]}× nos 71 livros (${f?'PROIBIDO em T,S,D,L':'presente na calc'})">${g}</div>`}).join('');
-  E.forbList.textContent=[...FORB].join(', '); E.sciSha.textContent=SHA; E.sciBoot.textContent=`Boot inicial: ${BOOT_MS} ms · 0 erros de reconstrução.`;
+  E.maxRunTxt.textContent=T(`${DS_R.mx.L} dígitos seguidos idênticos`,`${DS_R.mx.L} consecutive identical digits`);
+  E.maxRunSub.innerHTML=T(`<span class="mono"><b>${DS_R.mx.t}</b></span> — copiado verbatim de <b>${CL[DS_R.mx.k]}</b> no <b>Registro #${DS_R.mx.bk}</b> (Est. ${DS_R.mx.sh}). Maior coincidência no controle embaralhado: apenas <b>${DS.mx.L}d</b>.`,`<span class="mono"><b>${DS_R.mx.t}</b></span> — copied verbatim from <b>${CL[DS_R.mx.k]}</b> in <b>Record #${DS_R.mx.bk}</b> (Sh. ${DS_R.mx.sh}). Longest match in shuffled control: only <b>${DS.mx.L}d</b>.`);
+  E.forbMeter.innerHTML=[[T('Acaso teórico (20/100)','Theoretical chance (20/100)'),20,'#94978f'],[T('Controle embaralhado','Shuffled control'),DS.fbP,'#b43412'],[T('Pós-2001 (digitado à mão)','Post-2001 (hand-typed)'),21.7,'#c2410c'],[T('71 Livros (fora de ≥4d)','71 Books (outside ≥4d)'),DS_R.rfP,'#d97706'],[T('71 Livros Hellgate (total)','71 Hellgate Books (total)'),DS_R.fbP,'#1b6b42']].map(([l,v,c])=>`<div class="mrow"><span>${l}</span><div class="mbar"><i style="width:${Math.min(100,v*3.6)}%;background:${c}"></i></div><b class="mono">${pc(v)}</b></div>`).join('');
+  E.forbMat.innerHTML=Array.from({length:100},(_,i)=>{const g=p2(i),f=FORB.has(g);return`<div class="mc ${f?'forb':''}" title="${T(`Bigrama ${g}: ${DS_R.bg[i]}× nos 71 livros (${f?'PROIBIDO em T,S,D,L':'presente na calc'})`,`Bigram ${g}: ${DS_R.bg[i]}× across 71 books (${f?'FORBIDDEN in T,S,D,L':'present in calc'})`)}">${g}</div>`}).join('');
+  E.forbList.textContent=[...FORB].join(', '); E.sciSha.textContent=SHA; E.sciBoot.textContent=T(`Boot inicial: ${BOOT_MS} ms · 0 erros de reconstrução.`,`Initial boot: ${BOOT_MS} ms · 0 reconstruction errors.`);
 }
 const scanExt=()=>{
-  const s=E.extIn.value.replace(/\D/g,''); if(s.length<6)return E.extOut.textContent='Cole ao menos 6 dígitos.';
+  extRan=1; const s=E.extIn.value.replace(/\D/g,''); if(s.length<6)return E.extOut.textContent=T('Cole ao menos 6 dígitos.','Paste at least 6 digits.');
   const r=dStats([s]), isW=r.c4.pct>=25&&r.fbP<=12;
-  E.extOut.innerHTML=`<span class="bdg ${isW?'ok':'er'}">${isW?'✓ ASSINATURA WIN98 (2001)':'✗ DIGITADO À MÃO / ACASO'}</span> · <b>${s.length}d</b> · Match ≥4d: <b>${pc(r.c4.pct)}</b> · Maior trecho: <b class="mono">${r.mx.L}d</b>${r.mx.L>=4?` (${r.mx.t}←${r.mx.k})`:''} · Bigramas proibidos: <b>${pc(r.fbP)}</b> (acaso = 20,0%).`;
+  E.extOut.innerHTML=`<span class="bdg ${isW?'ok':'er'}">${isW?T('✓ ASSINATURA WIN98 (2001)','✓ WIN98 (2001) SIGNATURE'):T('✗ DIGITADO À MÃO / ACASO','✗ HAND-TYPED / RANDOM')}</span> · <b>${s.length}d</b> · ${T('Match ≥4d','≥4d Match')}: <b>${pc(r.c4.pct)}</b> · ${T('Maior trecho','Longest run')}: <b class="mono">${r.mx.L}d</b>${r.mx.L>=4?` (${r.mx.t}←${r.mx.k})`:''} · ${T('Bigramas proibidos','Forbidden bigrams')}: <b>${pc(r.fbP)}</b> (${T('acaso','random')} = ${pc(20)}).`;
 };
 E.exGo.onclick=scanExt; E.exB6.onclick=()=>{E.extIn.value=CANON[5];scanExt()};
 E.exRnd.onclick=()=>{E.extIn.value=getCtrl().sh[5];scanExt()};
-E.cpMd.onclick=()=>cp(buildMD(),'Relatório .md copiado!');
-E.dlMd.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildMD()],{type:'text/markdown;charset=utf-8'}));a.download='469-relatorio-forense-v6.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);say('⬇ 469-relatorio-forense-v6.md salvo!')};
+E.cpMd.onclick=()=>cp(buildMD(),T('Relatório .md copiado!','.md report copied!'));
+E.dlMd.onclick=()=>{const fn=T('469-relatorio-forense-v6.md','469-forensic-report-v6.md'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildMD()],{type:'text/markdown;charset=utf-8'}));a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);say(`⬇ ${fn} ${T('salvo!','saved!')}`)};
 
-/* 10. Auditoria SHA/RAW, Atalhos & Boot */
+/* 10. Auditoria SHA/RAW, Atalhos, Troca de Idioma & Boot */
+const ERRS=[...V3.errs,...MODES.opt.errs,...MODES.strict.errs];
+const renderStatus=()=>{
+  if(!ERRS.length){
+    E.statusTxt.textContent=audState==='sha'?'71/71 · SHA-256 OK':audState==='raw'?T('71/71 · RAW AUDITADO','71/71 · RAW AUDITED'):`71/71 · ${MODES.opt.totOps} OPS · ${MODES.opt.litOps} LIT`;
+    E.footInfo.innerHTML=T(`<b>Integridade 71/71 verificada ao vivo (${BOOT_MS} ms)</b> · ${nf(MODES.opt.totOps)} ops · ${MODES.opt.litOps} literais · SHA-256:`,`<b>71/71 integrity verified live (${BOOT_MS} ms)</b> · ${nf(MODES.opt.totOps)} ops · ${MODES.opt.litOps} literals · SHA-256:`);
+  }else{
+    E.statusPill.classList.remove('ok'); E.statusTxt.textContent=T('ERRO','ERROR');
+    E.footInfo.textContent=T('Falha: ','Failure: ')+ERRS.slice(0,3).join(' · ');
+  }
+  E.footSha.textContent=SHA.slice(0,16)+'…';
+};
 const oAud=()=>{stopP();E.audSha.textContent=SHA;E.audOv.showModal()};
 E.audBtn.onclick=E.audBtn2.onclick=oAud;
-E.cpSha.onclick=E.cpSha2.onclick=E.footSha.onclick=()=>cp(SHA,'SHA-256 canônico copiado!');
+E.cpSha.onclick=E.cpSha2.onclick=E.footSha.onclick=()=>cp(SHA,T('SHA-256 canônico copiado!','Canonical SHA-256 copied!'));
 for(const d of[E.ov,E.audOv])d.onclick=e=>{if(e.target===d||e.target.closest('.x'))d.close()};
-E.audGo.onclick=()=>{
+const runAud=sil=>{
   const v=E.audIn.value.replace(/\r\n?/g,'\n').trim(); if(!v)return;
-  if(/^[0-9a-f]{64}$/i.test(v)){const ok=v.toLowerCase()===SHA;E.audOut.innerHTML=ok?'<b style="color:var(--ok)">✓ SHA-256 EXATO (71/71)</b> · prova criptográfica confirmada.':'<b style="color:var(--er)">✗ SHA-256 DIVERGENTE</b>.';if(ok){E.statusTxt.textContent='71/71 · SHA-256 OK';say('SHA-256 confirmado!')}}
-  else{const ls=v.split('\n').map(l=>l.trim()).filter(Boolean),bad=[];if(ls.length!==71)bad.push(`Linhas: ${ls.length}≠71`);else ls.forEach((l,i)=>{if(l!==SH[i]+':'+CANON[i])bad.push('#'+(i+1))});const ok=!bad.length;E.audOut.innerHTML=ok?`<b style="color:var(--ok)">✓ 71/71 EXATO · 0 divergências</b> · SHA: <code class="mono">${SHA.slice(0,16)}…</code>`:`<b style="color:var(--er)">✗ DIVERGÊNCIA:</b> ${bad.slice(0,8).join(', ')}`;if(ok){E.statusTxt.textContent='71/71 · RAW AUDITADO';say('Auditoria RAW 71/71: 0 divergências!')}}
+  audRan=1;
+  if(/^[0-9a-f]{64}$/i.test(v)){
+    const ok=v.toLowerCase()===SHA;
+    E.audOut.innerHTML=ok?T('<b style="color:var(--ok)">✓ SHA-256 EXATO (71/71)</b> · prova criptográfica confirmada.','<b style="color:var(--ok)">✓ EXACT SHA-256 (71/71)</b> · cryptographic proof confirmed.'):T('<b style="color:var(--er)">✗ SHA-256 DIVERGENTE</b>.','<b style="color:var(--er)">✗ SHA-256 MISMATCH</b>.');
+    if(ok){audState='sha';renderStatus();if(!sil)say(T('SHA-256 confirmado!','SHA-256 confirmed!'))}
+  }else{
+    const ls=v.split('\n').map(l=>l.trim()).filter(Boolean),bad=[];
+    if(ls.length!==71)bad.push(`${T('Linhas','Lines')}: ${ls.length}≠71`);
+    else ls.forEach((l,i)=>{if(l!==SH[i]+':'+CANON[i])bad.push('#'+(i+1))});
+    const ok=!bad.length;
+    E.audOut.innerHTML=ok?`<b style="color:var(--ok)">${T('✓ 71/71 EXATO · 0 divergências','✓ 71/71 EXACT · 0 discrepancies')}</b> · SHA: <code class="mono">${SHA.slice(0,16)}…</code>`:`<b style="color:var(--er)">${T('✗ DIVERGÊNCIA:','✗ MISMATCH:')}</b> ${bad.slice(0,8).join(', ')}`;
+    if(ok){audState='raw';renderStatus();if(!sil)say(T('Auditoria RAW 71/71: 0 divergências!','RAW 71/71 Audit: 0 discrepancies!'))}
+  }
 };
-document.addEventListener('click',e=>{const s=e.target.closest('.blk[data-p]');if(!s)return;document.querySelectorAll('.blk.hl').forEach(x=>x.classList.remove('hl'));document.querySelectorAll(`.blk[data-p="${s.dataset.p}"][data-o="${s.dataset.o}"]`).forEach(x=>x.classList.add('hl'));cp(s.textContent,`Bloco #${+s.dataset.o+1} copiado (${s.textContent.length}d)`)});
+E.audGo.onclick=()=>runAud(0);
+document.addEventListener('click',e=>{const s=e.target.closest('.blk[data-p]');if(!s)return;document.querySelectorAll('.blk.hl').forEach(x=>x.classList.remove('hl'));document.querySelectorAll(`.blk[data-p="${s.dataset.p}"][data-o="${s.dataset.o}"]`).forEach(x=>x.classList.add('hl'));cp(s.textContent,T(`Bloco #${+s.dataset.o+1} copiado (${s.textContent.length}d)`,`Block #${+s.dataset.o+1} copied (${s.textContent.length}d)`))});
 document.onkeydown=e=>{if(curTab!=='play'||E.ov.open||E.audOv.open||e.target.matches?.('select,input,textarea'))return;const k=e.key;if(k===' '){e.preventDefault();togP()}else if(k==='ArrowRight'){stopP();e.shiftKey?goBk(bi+1):nxt()}else if(k==='ArrowLeft'){stopP();e.shiftKey?goBk(bi-1):prv()}else if(k==='Home'){stopP();goBk(0)}else if(k==='End'){stopP();oi=M.BOOKS[bi].ops.length;mkSn(bi);rPlay()}};
 
-E.optBtn.textContent=`⚡ Ótima (${MODES.opt.litOps} literais)`;
-const err=[...V3.errs,...MODES.opt.errs,...MODES.strict.errs];
-if(!err.length){E.statusTxt.textContent=`71/71 · ${MODES.opt.totOps} OPS · ${MODES.opt.litOps} LIT`;E.footInfo.innerHTML=`<b>Integridade 71/71 verificada ao vivo (${BOOT_MS} ms)</b> · ${nf(MODES.opt.totOps)} ops · ${MODES.opt.litOps} literais · SHA-256:`}
-else{E.statusPill.classList.remove('ok');E.statusTxt.textContent='ERRO';E.footInfo.textContent='Falha: '+err.slice(0,3).join(' · ')}
-E.footSha.textContent=SHA.slice(0,16)+'…'; setP(); loadM('opt');
+function setLang(l,init){
+  if(!init&&l===LANG)return;
+  LANG=l==='en'?'en':'pt';
+  document.documentElement.lang=LANG==='en'?'en':'pt-BR';
+  document.title=T('469 · Estúdio Forense v6 — Win98 Calc + Ctrl+C/Ctrl+V (0 Literais)','469 · Forensic Studio v6 — Win98 Calc + Ctrl+C/Ctrl+V (0 Literals)');
+  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+  if(!init){
+    try{localStorage.setItem('469_lang',LANG)}catch{}
+    try{const u=new URL(location);if(u.searchParams.has('lang')){u.searchParams.set('lang',LANG);history.replaceState(null,'',u)}}catch{}
+  }
+  if(!init||LANG==='en')applyDOM();
+  renderStatus(); renderOrig();
+  if(init){setP();loadM('opt')}else{setP();renderModeUI()}
+  if(lDone)drawLore();
+  if(sDone){drawSci();if(extRan)scanExt()}
+  if(audRan&&E.audIn.value.trim())runAud(1);else E.audOut.textContent=T('Pronto para auditar.','Ready to audit.');
+  if(E.ov.open)dMap(E.ovQ.value);
+  if(!init)say(T('Idioma: Português (BR)','Language: English'));
+}
+E.langSeg.onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l,0)};
+const _uL=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(), _sL=(()=>{try{return localStorage.getItem('469_lang')||''}catch{return''}})();
+setLang(_uL.startsWith('en')?'en':_uL.startsWith('pt')?'pt':_sL==='en'?'en':'pt',1);
 })();
 </script>
 </body>
